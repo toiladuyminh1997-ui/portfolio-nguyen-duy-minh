@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio Nguyễn Duy Minh</title>
-<meta name="description" content="Portfolio của Nguyễn Duy Minh, graphic designer: một bảo tàng cổ điển sáu phòng, mỗi bức tranh là một dự án.">
+<meta name="description" content="Portfolio của Nguyễn Duy Minh, graphic designer: một bảo tàng cổ điển, mỗi bức tranh là một dự án.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
@@ -126,7 +126,7 @@ body.focus .hint{color:var(--ivory)}
 .card{flex:0 0 200px;scroll-snap-align:start;text-align:left}
 .card .mini{display:block;padding:7px;background:var(--gilt);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .card:hover .mini{transform:translateY(-4px)}
-.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#3a2c22}
+.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#2b211b}
 .card b{display:block;margin-top:12px;font:600 22px/1.12 var(--disp)}
 .card i{display:block;margin-top:3px;font-size:15px;line-height:1.35;color:var(--pmute)}
 
@@ -253,11 +253,11 @@ body.focus .hint{color:var(--ivory)}
     <button type="button" data-step="-1" aria-label="Bức tranh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" data-step="1" aria-label="Bức tranh tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <p class="hint"><span class="ln"><span id="h1">Cuộn hoặc kéo để dạo bước</span></span><span class="ln"><span id="h2">Nhấn vào một bức tranh để lại gần</span></span></p>
+  <p class="hint"><span class="ln"><span id="h1">Kéo chuột để xoay nhìn, cuộn để tiến lùi</span></span><span class="ln"><span id="h2">Nhấn tranh hoặc sàn để đi tới · W A S D</span></span></p>
   <div class="cap">
     <p class="kick"><span class="ln"><span id="kick">Bảo tàng tác phẩm · 2019 – 2023</span></span></p>
     <h1><span class="ln"><span id="rname">Nguyễn Duy Minh</span></span></h1>
-    <p class="rtext"><span class="ln"><span id="rtext">Graphic designer tại Hà Nội. Sáu phòng trưng bày nối tiếp nhau, mỗi bức tranh mở ra một dự án.</span></span></p>
+    <p class="rtext"><span class="ln"><span id="rtext">Graphic designer tại Hà Nội. Năm phòng trưng bày nối tiếp nhau, mỗi bức tranh mở ra một dự án.</span></span></p>
     <button class="go" type="button" id="golist"><span class="ln"><span>Xem danh mục tác phẩm →</span></span></button>
   </div>
   <div class="plan" aria-label="Sơ đồ bảo tàng">
