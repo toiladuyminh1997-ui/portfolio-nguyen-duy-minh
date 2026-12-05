@@ -14,7 +14,8 @@
    PICTURE the walkable WebGL gallery fills the first screen: gilt frames, coffered vaults, rugs leading through arched doorways
    COLOUR  each room's own wall: crimson damask, Wedgwood blue, celadon, bottle green, rose, Prussian blue; gilt and ivory on top
    TYPE    Cormorant Garamond for names, plaques and titles; EB Garamond for text and wall labels
-   LAYOUT  laptop: nav top, room caption bottom-left, floor plan bottom-right, arrows mid-left; phone: plan under the nav, caption at the bottom, arrows bottom-right */
+   LAYOUT  laptop: nav top, room caption + 'Xem từng bức tranh' bottom-left, floor plan bottom-right, arrows mid-left; phone: plan under the nav, caption at the bottom, arrows bottom-right.
+           Viewing a painting swaps all of that for one control bar at the bottom centre (‹ title › · − + · Xem dự án · ✕). */
 :root{color-scheme:dark;--ivory:#f5ecdd;--ivory2:rgba(245,236,221,.74);--gold:#dcb872;--night:#120d0a;--disp:"Cormorant Garamond","EB Garamond",Georgia,serif;--text:"EB Garamond",Georgia,"Times New Roman",serif;--gilt:linear-gradient(135deg,#6f5019 0%,#e6c97f 16%,#9b7329 32%,#f4dc98 48%,#8a6223 64%,#dcbd73 82%,#684a17 100%)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--ivory);font:17px/1.55 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -59,27 +60,62 @@ body.over .nav-r button:hover,body.over .nav-r button[aria-pressed=true]{backgro
 .gui{position:fixed;inset:0;z-index:20;pointer-events:none;transition:opacity .3s,visibility .3s}
 .gui>*{pointer-events:auto}
 body.over .gui,body.over .scrim{opacity:0;visibility:hidden}
-.cap{transition:opacity .35s,visibility .35s}
-body.focus .cap,body.focus .scrim{opacity:0;visibility:hidden}
-.plan,.hint{transition:opacity .35s,visibility .35s,bottom .35s}
-body.focus .plan{opacity:0;visibility:hidden}
-body.focus .hint{bottom:30px}
+.cap,.plan,.hint,.arrows{transition:opacity .35s,visibility .35s}
+body.focus .cap,body.focus .scrim,body.focus .plan,body.focus .hint,body.focus .arrows{opacity:0;visibility:hidden}
 .ln{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em;padding-bottom:.06em;margin-bottom:-.06em}
 .ln>span{display:block}
 .cap{position:absolute;left:max(30px,env(safe-area-inset-left));bottom:34px;max-width:min(800px,58vw);pointer-events:none}
-.cap>*{pointer-events:auto}
+.cap button{pointer-events:auto}
+.hint{pointer-events:none!important}
 .kick{margin:0 0 2px 3px;font:italic 20px/1.3 var(--text);color:var(--gold)}
 .cap h1{margin:0;font:600 clamp(58px,9vw,148px)/.9 var(--disp);letter-spacing:-.012em;white-space:nowrap;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .cap h1.long{font-size:clamp(48px,6.3vw,106px)}
 .rtext{margin:12px 0 0 3px;max-width:46ch;font-size:17px;line-height:1.5;color:var(--ivory2)}
-.go{display:inline-block;margin:14px 0 0 3px;min-height:32px;font-size:16.5px;border-bottom:1px solid var(--gold);padding-bottom:1px}
+.go{display:inline-block;min-height:32px;font-size:16.5px;border-bottom:1px solid var(--gold);padding-bottom:1px}
 .go:hover{color:var(--gold)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:18px 0 0 3px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;background:var(--ivory);color:var(--night);font-size:17.5px;box-shadow:0 12px 30px -12px rgba(0,0,0,.7);transition:background .2s}
+.cta:hover{background:var(--gold)}
+.cta svg{width:18px;height:18px}
+.hb .hq{display:none}
+
+/* ---------- viewing one painting ---------- */
+.tour{position:absolute;left:50%;bottom:22px;width:max-content;max-width:calc(100vw - 24px);transform:translate(-50%,14px);display:grid;grid-template-columns:46px minmax(150px,300px) 46px 56px 46px auto 46px;grid-template-areas:"hint hint hint hint hint hint hint" "prev info next zo zi open x";align-items:center;gap:6px 8px;padding:9px 12px 12px;border-radius:24px;background:rgba(18,12,9,.8);border:1px solid rgba(220,184,114,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 44px -18px rgba(0,0,0,.75);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+body.focus .tour{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.t-b{width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,236,221,.5);display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+.t-b:hover{background:var(--ivory);color:var(--night)}
+.t-b:disabled{opacity:.28;cursor:default;background:none;color:inherit}
+.t-b svg{width:20px;height:20px}
+.t-prev{grid-area:prev}.t-next{grid-area:next}.t-zo{grid-area:zo;justify-self:end}.t-zi{grid-area:zi}.t-x{grid-area:x}
+.t-info{grid-area:info;text-align:center;padding:0 4px}
+#tk{margin:0;font:italic 14px/1.3 var(--text);color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tn{margin:1px 0 0;font:600 22px/1.15 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-open{grid-area:open;min-height:46px;margin-left:6px;padding:0 20px;border-radius:99px;background:var(--ivory);color:var(--night);font-size:16.5px;white-space:nowrap;transition:background .2s}
+.t-open:hover{background:var(--gold)}
+.t-hint{grid-area:hint;margin:0;text-align:center;font:italic 14px/1.3 var(--text);color:var(--ivory2)}
+
+/* ---------- how-to card ---------- */
+.help{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(10,7,5,.5);opacity:0;transition:opacity .25s}
+.help.on{opacity:1}
+.help[hidden]{display:none}
+.help-c{width:min(540px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;padding:clamp(24px,4vw,38px);border-radius:20px;background:#1b130e;border:1px solid rgba(220,184,114,.42);box-shadow:0 30px 80px -20px rgba(0,0,0,.85);transform:translateY(12px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.help.on .help-c{transform:none}
+.help-c .kick{margin:0 0 4px}
+.help-c h2{margin:0;font:600 clamp(34px,5vw,46px)/1.02 var(--disp);text-wrap:balance}
+.help-l{margin:18px 0 0;padding:0;list-style:none;counter-reset:h}
+.help-l li{position:relative;padding:10px 0 10px 42px;border-top:1px solid rgba(245,236,221,.12);font-size:16.5px;line-height:1.45;color:var(--ivory2);counter-increment:h}
+.help-l li::before{content:counter(h);position:absolute;left:0;top:9px;width:27px;height:27px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:600 16px/1 var(--disp)}
+.help-l b{color:var(--ivory);font-weight:600}
+.help-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.help-a button{min-height:48px;padding:0 22px;border-radius:99px;border:1px solid rgba(245,236,221,.5);font-size:16.5px;transition:background .2s,color .2s}
+.help-a .solid{background:var(--ivory);color:var(--night);border-color:var(--ivory)}
+.help-a .solid:hover{background:var(--gold);border-color:var(--gold)}
+.help-a button:not(.solid):hover{background:rgba(245,236,221,.12)}
 .arrows{position:absolute;left:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
 .arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(245,236,221,.72);display:grid;place-items:center;background:rgba(18,12,9,.25);transition:background .25s,color .25s}
 .arrows button:hover{background:var(--ivory);color:var(--night)}
 .arrows svg{width:22px;height:22px}
 .hint{position:absolute;right:30px;bottom:122px;margin:0;text-align:right;font:italic 16.5px/1.5 var(--text);color:var(--ivory2);text-shadow:0 1px 10px rgba(10,6,4,.9),0 0 2px rgba(10,6,4,.8)}
-body.focus .hint{color:var(--ivory)}
 .plan{position:absolute;right:30px;bottom:30px;width:min(460px,36vw)}
 .plan-t{position:relative;display:flex;gap:3px}
 .pr{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-height:44px;min-width:40px;text-align:center}
@@ -200,6 +236,18 @@ body.focus .hint{color:var(--ivory)}
   .cap h1.long{font-size:clamp(40px,11.5vw,70px)}
   .rtext{font-size:15.5px;max-width:40ch}
   .go{font-size:15.5px}
+  .cta-row{margin-top:14px;gap:8px 18px}
+  .cta{min-height:46px;padding:0 20px;font-size:16.5px}
+  .hb{width:38px;padding:0!important;justify-content:center;display:inline-flex;align-items:center}
+  .hb .hl{display:none}
+  .hb .hq{display:inline;font-size:17px}
+  .tour{left:10px;right:10px;width:auto;max-width:none;bottom:max(10px,env(safe-area-inset-bottom));transform:translateY(14px);grid-template-columns:44px 44px minmax(0,1fr) 44px;grid-template-areas:"hint hint hint hint" "prev info info next" "zo zi open x";gap:8px;padding:9px 10px 10px}
+  body.focus .tour{transform:none}
+  .t-b{width:44px;height:44px}
+  .t-zo{margin-left:0}
+  .t-open{margin-left:0;padding:0 14px;font-size:16px}
+  #tn{font-size:20px}
+  .t-hint{font-size:13.5px}
   .arrows{left:auto;right:16px;top:auto;bottom:22px;transform:none;flex-direction:row}
   .arrows button{width:50px;height:50px}
   .hint{left:16px;right:136px;bottom:24px;text-align:left;font-size:14.5px;line-height:1.4}
@@ -219,6 +267,10 @@ body.focus .hint{color:var(--ivory)}
   .cap h1{font-size:min(11vw,22vh);white-space:nowrap}
   .plan{left:auto;right:16px;top:auto;bottom:84px;width:min(380px,40vw)}
   .arrows{bottom:18px}
+  .tour{left:50%;right:auto;width:min(760px,calc(100vw - 20px));transform:translate(-50%,14px);grid-template-columns:44px minmax(0,1fr) 44px 52px 44px auto 44px;grid-template-areas:"prev info next zo zi open x";gap:6px}
+  body.focus .tour{transform:translate(-50%,0)}
+  .t-hint{display:none}
+  .help-l li{padding-block:6px;font-size:15px}
 }
 @media (max-width:420px){
   .logo i{display:none}
@@ -234,10 +286,11 @@ body.focus .hint{color:var(--ivory)}
   <div class="nav-r">
     <button type="button" data-go="list" aria-pressed="false">Danh mục</button>
     <button type="button" data-go="about" aria-pressed="false">Về tôi</button>
+    <button type="button" class="hb" data-help="open" aria-label="Hướng dẫn tham quan"><span class="hl">Hướng dẫn</span><span class="hq" aria-hidden="true">?</span></button>
   </div>
 </header>
 
-<main id="gallery" aria-label="Phòng trưng bày 3D. Cuộn hoặc kéo để dạo bước, nhấn vào tranh để xem dự án.">
+<main id="gallery" aria-label="Phòng trưng bày 3D. Cuộn để đi, kéo để nhìn quanh, nhấn vào tranh để xem gần.">
   <div id="veil">
     <div class="load">
       <b>Bảo tàng tác phẩm<br>Nguyễn Duy Minh</b>
@@ -253,15 +306,39 @@ body.focus .hint{color:var(--ivory)}
     <button type="button" data-step="-1" aria-label="Bức tranh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" data-step="1" aria-label="Bức tranh tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <p class="hint"><span class="ln"><span id="h1">Kéo chuột để xoay nhìn, cuộn để tiến lùi</span></span><span class="ln"><span id="h2">Nhấn tranh hoặc sàn để đi tới · W A S D</span></span></p>
+  <p class="hint"><span class="ln"><span id="h1">Cuộn chuột để đi, kéo chuột để nhìn quanh</span></span><span class="ln"><span id="h2">Nhấn vào tranh để xem gần</span></span></p>
   <div class="cap">
     <p class="kick"><span class="ln"><span id="kick">Bảo tàng tác phẩm · 2019 – 2023</span></span></p>
     <h1><span class="ln"><span id="rname">Nguyễn Duy Minh</span></span></h1>
     <p class="rtext"><span class="ln"><span id="rtext">Graphic designer tại Hà Nội. Năm phòng trưng bày nối tiếp nhau, mỗi bức tranh mở ra một dự án.</span></span></p>
-    <button class="go" type="button" id="golist"><span class="ln"><span>Xem danh mục tác phẩm →</span></span></button>
+    <div class="cta-row">
+      <button class="cta" type="button" data-tour="start">Xem từng bức tranh <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <button class="go" type="button" id="golist">Danh mục tác phẩm</button>
+    </div>
   </div>
   <div class="plan" aria-label="Sơ đồ bảo tàng">
     <div class="plan-t"></div>
+  </div>
+  <div class="tour" role="toolbar" aria-label="Xem tranh">
+    <p class="t-hint" id="th"></p>
+    <button class="t-b t-prev" type="button" data-step="-1" aria-label="Bức tranh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="t-info" aria-live="polite"><p id="tk"></p><p id="tn"></p></div>
+    <button class="t-b t-next" type="button" data-step="1" aria-label="Bức tranh tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="t-b t-zo" type="button" data-zoom="-1" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/></svg></button>
+    <button class="t-b t-zi" type="button" data-zoom="1" aria-label="Phóng to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="t-open" type="button" data-tour="open">Xem dự án →</button>
+    <button class="t-b t-x" type="button" data-tour="close" aria-label="Thôi xem tranh, quay lại lối đi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</div>
+<div class="help" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="help-t">
+  <div class="help-c">
+    <p class="kick">Hướng dẫn tham quan</p>
+    <h2 id="help-t">Chào mừng đến bảo tàng</h2>
+    <ol class="help-l"></ol>
+    <div class="help-a">
+      <button class="solid" type="button" data-help="tour">Xem từng bức tranh →</button>
+      <button type="button" data-help="walk">Tự dạo bước</button>
+    </div>
   </div>
 </div>
 <div class="pill" aria-hidden="true"></div>

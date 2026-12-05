@@ -107,7 +107,7 @@ PIECES.forEach(pc => { if (pc.kind !== 'art') { pc.fs = 1; pc.fb = FR[pc.kind ==
 /* ---------- giao diện DOM ---------- */
 const body = document.body;
 const OVS = { page: $('#page'), list: $('#list'), about: $('#about') };
-const lb = $('.lb'), pill = $('.pill');
+const lb = $('.lb'), pill = $('.pill'), help = $('#help');
 let ovOpen = null, curProject = null, hashLock = false;
 let world = null; // gán khi WebGL chạy được
 
@@ -176,7 +176,7 @@ function renderProject(p) {
 }
 
 function setBodyVars(v) { for (const k in v) body.style.setProperty(k, v[k]); }
-function navPressed() { $$('.nav-r button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.go === ovOpen))); }
+function navPressed() { $$('.nav-r [data-go]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.go === ovOpen))); }
 function openOv(name, vars) {
   for (const k in OVS) if (k !== name && !OVS[k].hidden) { OVS[k].classList.remove('on'); OVS[k].hidden = true; }
   setBodyVars(vars);
@@ -263,7 +263,7 @@ function lbStep(d) { const s = $('.lb-s', lb); if (!s) return; const i = clamp(M
 function closeLB() { lb.hidden = true; lb.innerHTML = ''; }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-open],[data-lb],[data-alb],[data-act],[data-room],[data-go],[data-step],[data-lbn],[data-lbx]');
+  const t = e.target.closest('[data-open],[data-lb],[data-alb],[data-act],[data-room],[data-go],[data-step],[data-lbn],[data-lbx],[data-tour],[data-zoom],[data-help]');
   if (!t) return;
   const ds = t.dataset;
   if (ds.open !== undefined) {
@@ -281,6 +281,13 @@ document.addEventListener('click', e => {
   else if (ds.go === 'close') closeOverlays();
   else if (ds.go === 'sanh') { closeOverlays(); world?.travelTo(ROOMS[0]); }
   else if (ds.step !== undefined) world?.step(+ds.step);
+  else if (ds.tour === 'start') world?.tour();
+  else if (ds.tour === 'open') world?.open();
+  else if (ds.tour === 'close') world?.leave();
+  else if (ds.zoom !== undefined) world?.zoom(+ds.zoom);
+  else if (ds.help === 'open') showHelp();
+  else if (ds.help === 'tour') { hideHelp(); world?.tour(); }
+  else if (ds.help === 'walk') hideHelp();
   else if (ds.lbn !== undefined) lbStep(+ds.lbn);
   else if (ds.lbx !== undefined) closeLB();
 });
@@ -291,6 +298,8 @@ addEventListener('keydown', e => {
     e.preventDefault(); return;
   }
   if (ovOpen) { if (e.key === 'Escape') { e.preventDefault(); closeOverlays(); } return; }
+  if (!help.hidden) { if (e.key === 'Escape') { e.preventDefault(); hideHelp(); } return; }
+  if (e.target.closest?.('button') && (e.key === 'Enter' || e.key === ' ')) return;
   world?.key(e);
 });
 addEventListener('keyup', e => world?.keyUp(e));
@@ -338,12 +347,41 @@ function showRoomCaption(r) {
   $$('.rooms button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.room === r.i)));
   $$('.pr').forEach(b => b.setAttribute('aria-current', String(+b.dataset.room === r.i)));
 }
-function setHint(focus) {
-  swapText(CAP.h1, focus ? (COARSE ? 'Chạm lần nữa để mở dự án' : 'Nhấn lần nữa để mở dự án')
-    : (COARSE ? 'Vuốt để xoay nhìn, chụm hai ngón để tiến lùi' : 'Kéo chuột để xoay nhìn, cuộn để tiến lùi'), 0);
-  swapText(CAP.h2, focus ? (COARSE ? 'Chụm hai ngón để soi gần' : 'Cuộn để soi gần · Esc để lùi lại')
-    : (COARSE ? 'Chạm vào tranh hoặc sàn để đi tới' : 'Nhấn tranh hoặc sàn để đi tới · W A S D'), 1);
+function setHint() {
+  CAP.h1.textContent = COARSE ? 'Vuốt lên để đi, vuốt ngang để nhìn quanh' : 'Cuộn chuột để đi, kéo chuột để nhìn quanh';
+  CAP.h2.textContent = COARSE ? 'Chạm vào tranh để xem gần' : 'Nhấn vào tranh để xem gần';
+  $('#th').textContent = COARSE ? 'Chụm hai ngón để phóng to · vuốt để xoay quanh' : 'Cuộn để phóng to · kéo để xoay quanh · Esc để quay lại';
 }
+
+/* bảng hướng dẫn: tự hiện ở lần ghé đầu tiên, mở lại bằng nút "?" */
+const HELP_KEY = 'bt-huong-dan';
+$('.help-l').innerHTML = (COARSE ? [
+  ['Vuốt lên / xuống', 'để đi dọc các phòng; vuốt ngang để nhìn quanh.'],
+  ['Chạm vào một bức tranh', 'để đứng ngay trước nó.'],
+  ['Chụm hai ngón', 'để phóng to chi tiết; nút ‹ › để sang bức khác.'],
+  ['Xem dự án →', 'mở toàn bộ hồ sơ của bức tranh.'],
+] : [
+  ['Cuộn chuột', '(hoặc phím ↑ ↓) để đi dọc các phòng.'],
+  ['Kéo chuột', 'để nhìn quanh.'],
+  ['Nhấn vào một bức tranh', 'để đứng ngay trước nó: cuộn để phóng to, ‹ › hoặc ← → để sang bức khác.'],
+  ['Xem dự án →', '(hoặc nhấn lần nữa vào tranh) để mở hồ sơ dự án.'],
+]).map(([b, t]) => `<li><b>${b}</b> ${t}</li>`).join('');
+let helpFrom = null;
+function showHelp(auto) {
+  if (auto) { try { if (localStorage.getItem(HELP_KEY)) return; } catch (_) {} if (ovOpen || location.hash.length > 1) return; }
+  helpFrom = document.activeElement;
+  help.hidden = false; hidePill();
+  requestAnimationFrame(() => requestAnimationFrame(() => help.classList.add('on')));
+  $('.help-a .solid').focus({ preventScroll: true });
+}
+function hideHelp() {
+  if (help.hidden) return;
+  try { localStorage.setItem(HELP_KEY, '1'); } catch (_) {}
+  help.classList.remove('on');
+  setTimeout(() => { if (!help.classList.contains('on')) help.hidden = true; }, RM ? 0 : 260);
+  if (helpFrom && helpFrom.focus && helpFrom !== body) helpFrom.focus({ preventScroll: true });
+}
+help.addEventListener('click', e => { if (e.target === help) hideHelp(); });
 
 /* ======================= THẾ GIỚI 3D ======================= */
 function startWorld() {
@@ -1036,141 +1074,168 @@ function startWorld() {
     if (firstDone >= FIRST.length) intro();
   }
 
-  /* ---------- camera: nhìn tự do ----------
-     kéo để xoay ngang/dọc · cuộn (hoặc chụm hai ngón) để tiến lùi, sát tường thì zoom ống kính
-     W A S D / phím mũi tên để đi · nhấn sàn để đi tới · nhấn tranh để lại gần, nhấn lần nữa để mở */
+  /* ---------- camera ----------
+     DẠO PHÒNG: camera đi trên lối giữa phòng nên không lạc, không kẹt tường. Cuộn / ↑ ↓ để đi, kéo để nhìn quanh;
+                khi đi tiếp thì tự nhìn thẳng lại. Nhấn sàn để tới chỗ đó. Điện thoại: vuốt dọc để đi, vuốt ngang để nhìn.
+     XEM TRANH: nhấn tranh → đứng ngay trước tranh. Cuộn / chụm / nút − + để phóng to về phía con trỏ,
+                kéo để xoay quanh tranh (đã phóng to thì kéo để dịch), ← → hoặc ‹ › đổi tranh, Esc / ✕ để ra.
+     Cuộn xuống = lại gần, cuộn lên = lùi ra (thu nhỏ hết cỡ rồi cuộn tiếp thì rời bức tranh). */
   const pose = { x: 0, y: EYE, z: Z_MAX, yaw: 0, pitch: .03 };
-  const tp = { ...pose };                  // đích mà camera bám theo cho mượt
-  let mode = 'intro', glide = null, focused = null, focusAt = null, lastPc = null;
-  let baseFov = 56, fovT = 56;
+  let mode = 'intro', glide = null, vblend = null, focused = null, lastPc = null, vg = null;
+  let zT = -2, hold = 0, outAcc = 0, curRoom = null;
+  const look = { yaw: 0, pitch: 0 };                            // hướng nhìn thêm khi dạo (0 = nhìn thẳng)
+  const VT = { oy: 0, op: 0, d: 3, u: 0, v: 0 }, VC = { ...VT }; // xem tranh: đích và giá trị đang mượt
+  let baseFov = 56;
   const eyeY = () => SMQ.matches ? 1.62 : EYE;
-  const walkPose = z => ({ x: 0, y: eyeY(), z, yaw: 0, pitch: SMQ.matches && innerHeight > innerWidth ? .06 : .03 });
+  const basePitch = () => SMQ.matches && innerHeight > innerWidth ? .06 : .03;
+  const walkPose = z => ({ x: 0, y: eyeY(), z, yaw: 0, pitch: basePitch() });
   const wrapPi = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
-  const PITCH = 1.15;
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const tourEl = $('.tour');
+  const zoomed = () => !!vg && VT.d < vg.d0 * .8;
 
-  /* va chạm: trong lòng phòng, qua vách chỉ bằng lối cửa, tránh hai bệ bình ở sảnh */
-  const PAD = .55, DOOR = DW / 2 - .42, Z_FRONT = -.55, Z_BACK = ROOMS[ROOMS.length - 1].z1 + .55;
-  const URN_Z = (ROOMS[0].z0 + ROOMS[0].z1) / 2;
-  function free(x, z) {
-    if (z > Z_FRONT || z < Z_BACK || Math.abs(x) > R - PAD) return false;
-    for (let i = 0; i < ROOMS.length - 1; i++) {
-      const zr = ROOMS[i].z1;
-      if (z < zr + .45 && z > zr - T - .45 && Math.abs(x) > DOOR) return false;
-    }
-    return !(Math.abs(z - URN_Z) < .95 && Math.abs(x) > 3.55 - .95);
-  }
-  // đi một đoạn (dx, dz); slide: trượt dọc vật cản (đi bộ); không slide: đi tới sát vật cản rồi dừng.
-  // trả về tỉ lệ quãng đã đi được
-  function moveBy(dx, dz, slide) {
-    const nx = tp.x + dx, nz = tp.z + dz;
-    if (free(nx, nz) || !free(tp.x, tp.z)) { tp.x = nx; tp.z = nz; return 1; }
-    if (slide) { if (free(nx, tp.z)) tp.x = nx; else if (free(tp.x, nz)) tp.z = nz; return 0; }
-    let lo = 0, hi = 1;
-    for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (free(tp.x + dx * m, tp.z + dz * m)) lo = m; else hi = m; }
-    tp.x += dx * lo; tp.z += dz * lo; return lo;
-  }
-  function endGlide() { if (mode === 'glide') { glide = null; mode = 'free'; Object.assign(tp, pose); } }
-  // tiến (dist > 0) hoặc lùi; khi bị tường chặn thì phần còn lại chuyển thành zoom ống kính
-  function dolly(dist) {
-    if (mode === 'intro') return;
-    endGlide();
-    const fx = -Math.sin(tp.yaw), fz = -Math.cos(tp.yaw);
-    if (focused) dist *= .45;    // đang ngắm tranh: tiến chậm để soi
-    if (dist > 0) {
-      const rest = dist * (1 - moveBy(fx * dist, fz * dist, false));
-      if (rest > 1e-3) fovT = clamp(fovT * Math.exp(-rest * .5), 20, baseFov);
-    } else if (fovT < baseFov - .01) fovT = Math.min(baseFov, fovT * Math.exp(-dist * .5));
-    else moveBy(fx * dist, fz * dist, false);
-  }
-
-  function focusPose(pc) {
+  /* hình học một bức tranh: tâm, pháp tuyến (hướng vào phòng), hướng phải, khoảng đứng xem vừa khung */
+  function geomOf(pc) {
+    const n = pc.side === 0 ? V3(0, 0, 1) : V3(-pc.side, 0, 0);
+    const c = V3(pc.side === 0 ? pc.x : pc.side * R, pc.cy, pc.z).addScaledVector(n, .02);
+    const r = V3(n.z, 0, -n.x);
     const vf = baseFov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-    const hw = pc.w / 2 + pc.fb, right = pc.kind === 'art' ? pc.lx + .2 : hw;
-    const fw = hw + right, fh = pc.h + 2 * pc.fb, lat = (right - hw) / 2;
-    const d = clamp(Math.max((fh * 1.42 / 2) / Math.tan(vf / 2), (fw * 1.16 / 2) / Math.tan(hf / 2)), 2.1, pc.side === 0 ? 8 : W - .6);
-    const y = clamp(pc.cy - .04, 1.45, 3.4), pitch = Math.atan2(pc.cy - y, d);
-    if (pc.side === 0) return { x: pc.x, y, z: pc.z + d, yaw: 0, pitch };
-    return { x: pc.side * (R - d), y, z: pc.z + (pc.side < 0 ? -lat : lat), yaw: pc.side < 0 ? Math.PI / 2 : -Math.PI / 2, pitch };
+    const fh = pc.h + 2 * pc.fb, fw = pc.w + 2 * pc.fb;
+    const room = pc.side === 0 ? 8 : W - .5;
+    const d0 = clamp(Math.max((fh * (SMQ.matches ? 1.7 : 1.42) / 2) / Math.tan(vf / 2), (fw * 1.16 / 2) / Math.tan(hf / 2)), 1.1, room);
+    return { pc, n, c, r, d0, dMin: Math.max(.2, Math.min(pc.w, pc.h) * .08), dMax: Math.min(room, d0 * 1.45) };
   }
-  function glideTo(to, dur, ease) {
+  // đẩy tranh lên một chút cho khỏi bị thanh điều khiển phía dưới che
+  const liftFrac = () => clamp((((tourEl.offsetHeight || 120) + 26 - 66) / 2) / innerHeight, 0, .12);
+  function viewPose(g, p) {
+    const vf = baseFov * Math.PI / 180, lift = liftFrac() * 2 * p.d * Math.tan(vf / 2);
+    const P = g.c.clone().addScaledVector(g.r, p.u).add(V3(0, p.v - lift, 0));
+    const co = Math.cos(p.op);
+    const dir = g.n.clone().multiplyScalar(Math.cos(p.oy) * co).addScaledVector(g.r, Math.sin(p.oy) * co).add(V3(0, Math.sin(p.op), 0));
+    const cam = P.clone().addScaledVector(dir, p.d);
+    const rm = g.pc.room;   // giữ camera trong phòng của bức tranh
+    cam.x = clamp(cam.x, -R + .15, R - .15); cam.y = clamp(cam.y, .3, H + R - .4); cam.z = clamp(cam.z, rm.z1 + .25, rm.z0 - .25);
+    const f = P.sub(cam);
+    return { x: cam.x, y: cam.y, z: cam.z, yaw: Math.atan2(-f.x, -f.z), pitch: Math.atan2(f.y, Math.hypot(f.x, f.z)) };
+  }
+  function panLimit() {  // phóng to bao nhiêu thì được dịch bấy nhiêu
+    const L = clamp(1 - VT.d / vg.d0, 0, 1) * 1.15;
+    VT.u = clamp(VT.u, -vg.pc.w / 2 * L, vg.pc.w / 2 * L);
+    VT.v = clamp(VT.v, -vg.pc.h / 2 * L, vg.pc.h / 2 * L);
+  }
+  function glideTo(to, dur, ease) {      // chuyển động có đích cố định, kết thúc ở chế độ dạo phòng
     const from = { ...pose };
     to = { ...to, yaw: from.yaw + wrapPi(to.yaw - from.yaw) };
-    fovT = baseFov;
-    if (RM || dur <= 0) { Object.assign(pose, to); Object.assign(tp, to); mode = 'free'; glide = null; return; }
+    vblend = null;
+    if (RM || dur <= 0) { Object.assign(pose, to); toWalk(); return; }
     glide = { from, to, t0: performance.now(), dur: dur * 1000, ease };
     mode = 'glide';
   }
+  function toWalk() {    // vào chế độ dạo từ tư thế hiện tại
+    glide = null; mode = 'walk';
+    zT = clamp(pose.z, Z_MIN, Z_MAX);
+    pose.yaw = wrapPi(pose.yaw); look.yaw = pose.yaw; look.pitch = pose.pitch - basePitch();
+  }
+
   function focus(pc) {
-    focused = pc; body.classList.add('focus');
+    focused = pc; lastPc = pc; outAcc = 0; hold = 0; body.classList.add('focus');
     if (!pc.state && !pc.static) loadPiece(pc);
     if (!pc.static) sharpen(pc);
-    focusAt = focusPose(pc); lastPc = pc;
-    glideTo(focusAt, .95);
-    setHint(true); hidePill(); ring.visible = false;
+    vg = geomOf(pc);
+    Object.assign(VT, { oy: 0, op: 0, d: vg.d0, u: 0, v: 0 }); Object.assign(VC, VT);
+    glide = null; mode = 'view';
+    const to = viewPose(vg, VC), dist = Math.hypot(to.x - pose.x, to.y - pose.y, to.z - pose.z);
+    vblend = RM ? null : { from: { ...pose }, t0: performance.now(), dur: clamp(dist / 7, .75, 1.8) * 1000 };
+    updateTour(pc); hidePill();
   }
-  function unfocus() {
+  function clearFocus() { focused = null; vg = null; vblend = null; body.classList.remove('focus'); hidePill(); }
+  function leave() {     // rời bức tranh: lùi về lối giữa, vẫn còn nhìn về phía bức tranh
     if (!focused) return;
-    focused = null; focusAt = null; body.classList.remove('focus'); setHint(false);
-  }
-  function stepBack() {          // Esc: rời bức tranh, lùi lại vài bước, giữ hướng nhìn
-    if (!focused) return;
-    unfocus();
-    const fx = -Math.sin(pose.yaw), fz = -Math.cos(pose.yaw);
-    let k = 1.8; while (k > 0 && !free(pose.x - fx * k, pose.z - fz * k)) k -= .2;
-    glideTo({ ...pose, x: pose.x - fx * k, z: pose.z - fz * k, y: eyeY(), pitch: .03 }, .8);
-    hidePill();
+    const pc = focused; clearFocus();
+    const z = clamp(pc.side === 0 ? pc.z + 4.6 : pc.z, Z_MIN, Z_MAX);
+    const yaw = pc.side === 0 ? 0 : (pc.side < 0 ? 1 : -1) * Math.PI / 2 * .7;
+    glideTo({ ...walkPose(z), yaw, pitch: basePitch() + clamp(Math.atan2(pc.cy - eyeY(), pc.side === 0 ? 4.6 : R) * .6, -.25, .35) }, .85);
   }
   function travelTo(r) {
-    hidePill(); unfocus();
+    clearFocus();
     const z = clamp(r.i === 0 ? -1.8 : r.z0 - .9, Z_MIN, Z_MAX);
-    const dist = Math.hypot(z - pose.z, pose.x);
-    glideTo(walkPose(z), clamp(dist / 16, .8, 3.2), 'eio');
+    glideTo(walkPose(z), clamp(Math.abs(z - pose.z) / 16, .8, 3.2), 'eio');
   }
-  function walkToPoint(p) {      // nhấn sàn: đi tới điểm đó (dừng trước vật cản), giữ hướng nhìn
-    const sx = pose.x, sz = pose.z;
-    let tx = p.x, tz = p.z;
-    if (!free(tx, tz)) {
-      let lo = 0, hi = 1;
-      for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; if (free(sx + (p.x - sx) * m, sz + (p.z - sz) * m)) lo = m; else hi = m; }
-      tx = sx + (p.x - sx) * lo; tz = sz + (p.z - sz) * lo;
-    }
-    const dist = Math.hypot(tx - sx, tz - sz);
-    if (dist < .15) return;
-    glideTo({ x: tx, y: eyeY(), z: tz, yaw: pose.yaw, pitch: clamp(pose.pitch, -.2, .6) }, clamp(dist / 4.5, .55, 2.4), 'eio');
-  }
-  function step(d) {             // nút ‹ ›: sang bức tranh trước / sau
+  function step(d) {     // ‹ ›: bức trước / sau theo lối đi
     if (mode === 'intro') return;
     let i;
-    const lp = lastPc && focusPose(lastPc), near = lp && Math.hypot(pose.x - lp.x, pose.z - lp.z) < 3.5;
-    if (focused || near) i = ORDER.indexOf(focused || lastPc) + d;
+    const ref = focused || (lastPc && Math.abs(pose.z - lastPc.z) < 5 ? lastPc : null);
+    if (ref) i = ORDER.indexOf(ref) + d;
     else if (d > 0) i = ORDER.findIndex(pc => pc.z < pose.z - .4);
     else i = ORDER.map(pc => pc.z > pose.z + .4).lastIndexOf(true);
     if (i < 0 || i >= ORDER.length) return;
     focus(ORDER[i]);
   }
+  function tour() {      // nút "Xem từng bức tranh": bức đầu tiên phía trước trong phòng này (ở sảnh: bức đầu của phòng I)
+    if (mode === 'intro') return;
+    const r = curRoom || ROOMS[0];
+    const pc = r.i === 0 ? ORDER.find(x => x.kind === 'art') : ORDER.find(x => x.room === r && x.z < pose.z + .5) || ORDER.find(x => x.room === r);
+    if (pc) focus(pc);
+  }
   function returnTo(p) {
     if (focused && focused.p === p) return;
-    const pc = PIECES.find(x => x.p === p); if (!pc) return;
-    const wp = walkPose(clamp(pc.z + 3.1, Z_MIN, Z_MAX));
-    Object.assign(pose, wp); Object.assign(tp, wp); mode = 'free'; glide = null;
+    const pc = lastPc && lastPc.p === p ? lastPc : PIECES.find(x => x.p === p); if (!pc) return;
+    Object.assign(pose, walkPose(clamp(pc.z + 3.1, Z_MIN, Z_MAX))); toWalk();
     focus(pc);
+  }
+  // phóng to / thu nhỏ khi xem tranh; closer > 0 là lại gần. (cx, cy): điểm trên tranh giữ nguyên dưới con trỏ
+  function zoomView(closer, cx, cy) {
+    if (!vg || mode !== 'view') return;
+    if (closer < 0 && VT.d >= vg.dMax - 1e-3) { outAcc += -closer; if (outAcc > 300) leave(); return; }
+    outAcc = 0;
+    const nd = clamp(VT.d * Math.exp(-closer * .0022), vg.dMin, vg.dMax);
+    if (nd < VT.d && cx !== undefined) {
+      const h = planeHit(cx, cy);
+      if (h) { const t = 1 - nd / VT.d; VT.u += (h.u - VT.u) * t; VT.v += (h.v - VT.v) * t; }
+    }
+    VT.d = nd; panLimit();
+    if (nd >= vg.d0) VT.u = VT.v = 0;
+  }
+  function walkTo(z) {
+    if (mode === 'intro') return;
+    if (mode === 'glide') toWalk();
+    if (mode === 'walk') zT = clamp(z, Z_MIN, Z_MAX);
+  }
+  const walkBy = m => walkTo(zT - m);   // m > 0: đi sâu vào bảo tàng
+
+  /* ---------- thanh điều khiển khi xem tranh ---------- */
+  const NAMES = { portrait: 'Chân dung tác giả', directory: 'Danh mục tác phẩm', thanks: 'Lời cảm ơn' };
+  function updateTour(pc) {
+    const list = ORDER.filter(x => x.room === pc.room), all = ORDER.indexOf(pc);
+    $('#tk').textContent = `${roomLabel(pc.room)} · ${list.indexOf(pc) + 1} / ${list.length}`;
+    $('#tn').textContent = pc.kind === 'art' ? pc.p.title : NAMES[pc.kind];
+    $('.t-open').textContent = pc.kind === 'art' ? 'Xem dự án →' : pc.kind === 'directory' ? 'Mở danh mục →' : 'Về tôi →';
+    $$('.tour [data-step]').forEach(b => { b.disabled = +b.dataset.step < 0 ? all <= 0 : all >= ORDER.length - 1; });
   }
 
   /* ---------- đầu vào ---------- */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const hitList = pickables.concat(blockers);
-  function hitAt(cx, cy) {       // vật đầu tiên dưới con trỏ: tranh, sàn (kèm điểm chạm) hoặc tường
+  function setRay(cx, cy) {
     const rc = renderer.domElement.getBoundingClientRect();
     ndc.set((cx - rc.left) / rc.width * 2 - 1, -(cy - rc.top) / rc.height * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    ray.far = 70;
+  }
+  function hitAt(cx, cy) {       // vật đầu tiên dưới con trỏ: tranh, sàn (kèm điểm chạm) hoặc tường
+    setRay(cx, cy); ray.far = 70;
     const h = ray.intersectObjects(hitList, false)[0];
     if (!h) return {};
     return { pc: h.object.userData.pc || null, floor: h.object.userData.floor ? h.point : null };
   }
-  const pick = (cx, cy) => hitAt(cx, cy).pc;
-  const ring = new THREE.Mesh(new THREE.RingGeometry(.2, .26, 48), new THREE.MeshBasicMaterial({ color: '#fff4e0', transparent: true, opacity: .6, depthWrite: false }));
-  ring.rotation.x = -Math.PI / 2; ring.visible = false; scene.add(ring);
+  function planeHit(cx, cy) {    // điểm dưới con trỏ trên mặt bức tranh đang xem, theo toạ độ (u, v) của tranh
+    setRay(cx, cy);
+    const o = ray.ray.origin, dv = ray.ray.direction, den = dv.dot(vg.n);
+    if (Math.abs(den) < 1e-4) return null;
+    const t = vg.c.clone().sub(o).dot(vg.n) / den;
+    if (t <= 0) return null;
+    const p = o.clone().addScaledVector(dv, t).sub(vg.c);
+    return { u: clamp(p.dot(vg.r), -vg.pc.w / 2, vg.pc.w / 2), v: clamp(p.y, -vg.pc.h / 2, vg.pc.h / 2) };
+  }
   function rectOf(pc) {
     pc.mesh.updateWorldMatrix(true, false);
     const rc = renderer.domElement.getBoundingClientRect(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -1189,16 +1254,17 @@ function startWorld() {
   function clickAt(cx, cy) {
     if (mode === 'intro') return;
     const h = hitAt(cx, cy);
-    if (h.pc) {
-      if (h.pc === focused) { if (mode !== 'glide') activate(h.pc); }
-      else focus(h.pc);
-    } else if (h.floor) { unfocus(); walkToPoint(h.floor); }
-    else if (focused) stepBack();
+    if (focused) {
+      if (h.pc === focused) { if (!vblend && !zoomed()) activate(h.pc); }
+      else if (h.pc) focus(h.pc);
+      else leave();
+    } else if (h.pc) focus(h.pc);
+    else if (h.floor) walkTo(h.floor.z + .8);
   }
   const dom = renderer.domElement;
   let drag = null, pinch = null;
   const touches = new Map();
-  const LOOK = COARSE ? .0068 : .0042;
+  const LOOK = COARSE ? .006 : .0042;
   host.addEventListener('pointerdown', e => {
     if (e.target !== dom) return;
     if (e.pointerType === 'touch') {
@@ -1210,29 +1276,39 @@ function startWorld() {
       }
     }
     if (e.button !== 0 || pinch) return;
-    drag = { x: e.clientX, y: e.clientY, yaw: tp.yaw, pitch: tp.pitch, moved: false, id: e.pointerId };
+    drag = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId, touch: e.pointerType === 'touch' };
   });
   addEventListener('pointermove', e => {
     if (touches.has(e.pointerId)) touches.set(e.pointerId, [e.clientX, e.clientY]);
     if (pinch && touches.size >= 2) {
       const [a, b] = [...touches.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      dolly((d - pinch.d) * .014); pinch.d = d;
+      if (focused) zoomView(Math.log(d / Math.max(1, pinch.d)) / .0022, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); else walkBy((d - pinch.d) * .02);
+      pinch.d = d;
       return;
     }
     if (drag && e.pointerId === drag.id) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (!drag.moved && Math.hypot(dx, dy) > 6) {
-        drag.moved = true; host.classList.add('drag'); hidePill(); ring.visible = false;
+      if (!drag.moved) {
+        if (Math.hypot(dx, dy) <= 6 || mode === 'intro') return;
+        drag.moved = true; host.classList.add('drag'); hidePill();
         try { host.setPointerCapture(drag.id); } catch (_) {}
-        if (mode === 'glide') endGlide();
-        drag.x = e.clientX; drag.y = e.clientY; drag.yaw = tp.yaw; drag.pitch = tp.pitch;
+        if (mode === 'glide') toWalk();
+        // điện thoại, khi dạo: vuốt dọc để đi, vuốt ngang để nhìn quanh
+        drag.axis = drag.touch && mode === 'walk' ? (Math.abs(dy) > Math.abs(dx) ? 'walk' : 'look') : null;
+        Object.assign(drag, { x: e.clientX, y: e.clientY, ly: e.clientY, yaw: look.yaw, pitch: look.pitch, oy: VT.oy, op: VT.op, u: VT.u, v: VT.v, pan: zoomed() });
         return;
       }
-      if (drag.moved && mode !== 'intro') {
-        if (mode === 'glide') endGlide();
-        const s = LOOK * camera.fov / baseFov;   // đang zoom thì xoay chậm lại cho dễ soi
-        tp.yaw = drag.yaw + dx * s;
-        tp.pitch = clamp(drag.pitch + dy * s, -PITCH, PITCH);
+      if (mode === 'view' && vg) {
+        if (drag.pan) {   // đã phóng to: kéo để dịch, tranh chạy theo tay
+          const wpp = 2 * VC.d * Math.tan(baseFov * Math.PI / 360) / innerHeight;
+          VT.u = drag.u - dx * wpp; VT.v = drag.v + dy * wpp; panLimit();
+        } else {          // kéo để xoay quanh bức tranh
+          VT.oy = clamp(drag.oy - dx * .0042, -.8, .8); VT.op = clamp(drag.op + dy * .0042, -.5, .5);
+        }
+      } else if (mode === 'walk') {
+        if (drag.axis === 'walk') { walkBy((drag.ly - e.clientY) * .03); drag.ly = e.clientY; }
+        else if (drag.axis === 'look') look.yaw = drag.yaw + dx * LOOK;
+        else { look.yaw = drag.yaw + dx * LOOK; look.pitch = clamp(drag.pitch + dy * LOOK, -.45, .55); }
       }
     } else if (e.target === dom && e.pointerType === 'mouse') hoverAt(e.clientX, e.clientY);
   });
@@ -1240,14 +1316,17 @@ function startWorld() {
     if (touches.delete(e.pointerId) && touches.size < 2) { if (pinch) { pinch = null; drag = null; return; } }
     if (!drag || e.pointerId !== drag.id) return;
     const moved = drag.moved; drag = null; host.classList.remove('drag');
+    const w = wrapPi(look.yaw); pose.yaw += w - look.yaw; look.yaw = w;
     if (!moved && e.type === 'pointerup') clickAt(e.clientX, e.clientY);
   };
   addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
   addEventListener('wheel', e => {
-    if (ovOpen || !lb.hidden || mode === 'intro') return;
+    if (ovOpen || !lb.hidden || !help.hidden || mode === 'intro') return;
     e.preventDefault();
     const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
-    dolly(clamp(-dy * (e.ctrlKey ? .03 : .008), -1.6, 1.6));   // ctrlKey: chụm trên touchpad
+    const closer = clamp(e.ctrlKey ? -dy * 4 : dy, -240, 240);   // ctrlKey: chụm trên touchpad
+    if (focused) zoomView(closer, e.clientX, e.clientY);
+    else walkBy(closer * .014);
   }, { passive: false });
   let hoverQ = null;
   function hoverAt(x, y) {
@@ -1256,31 +1335,37 @@ function startWorld() {
     requestAnimationFrame(() => {
       const [cx, cy] = hoverQ; hoverQ = null;
       if (ovOpen || mode === 'intro' || drag) return;
-      const { pc, floor } = hitAt(cx, cy);
-      host.classList.toggle('hot', !!pc);
-      ring.visible = !pc && !!floor && free(floor.x, floor.z) && !RM;
-      if (ring.visible) ring.position.set(floor.x, .02, floor.z);
-      if (!pc) { hidePill(); return; }
+      const { pc } = hitAt(cx, cy);
+      const hot = pc && !(pc === focused && (zoomed() || vblend));
+      host.classList.toggle('hot', !!hot);
+      if (!hot) { hidePill(); return; }
       if (pc === focused) showPill(pc.kind === 'art' ? 'Mở dự án →' : pc.kind === 'directory' ? 'Mở danh mục →' : 'Về tôi →', cx, cy, true);
-      else showPill(pc.kind === 'art' ? pc.p.title : pc.kind === 'directory' ? 'Danh mục tác phẩm' : pc.kind === 'portrait' ? 'Chân dung tác giả' : 'Liên hệ', cx, cy, false);
+      else showPill(pc.kind === 'art' ? pc.p.title : NAMES[pc.kind], cx, cy, false);
     });
   }
-  host.addEventListener('pointerleave', () => { hidePill(); host.classList.remove('hot'); ring.visible = false; });
-  /* bàn phím: giữ phím để đi; PageUp/PageDown sang tranh trước/sau */
-  const keys = new Set();
-  const KEYMAP = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', KeyD: 'r', ArrowLeft: 'tl', KeyQ: 'tl', ArrowRight: 'tr', KeyE: 'tr' };
+  host.addEventListener('pointerleave', () => { hidePill(); host.classList.remove('hot'); });
+  /* bàn phím. Dạo: giữ ↑ ↓ (W S) để đi, ← → (A D) sang tranh. Xem tranh: ← → đổi tranh, ↑ ↓ + − phóng to / thu nhỏ, 0 về cỡ vừa, Enter mở, Esc ra */
   function key(e) {
-    if (mode === 'intro') return;
-    const k = e.key, m = KEYMAP[e.code];
-    if (m && !e.ctrlKey && !e.metaKey && !e.altKey) { keys.add(m); if (mode === 'glide') endGlide(); }
-    else if (k === 'Escape') { if (focused) stepBack(); }
-    else if (k === 'PageDown' || k === '.') step(1);
-    else if (k === 'PageUp' || k === ',') step(-1);
-    else if (k === 'Enter' && focused && mode !== 'glide') activate(focused);
+    if (mode === 'intro' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key, c = e.code;
+    const fwd = k === 'ArrowUp' || c === 'KeyW', back = k === 'ArrowDown' || c === 'KeyS';
+    if (k === 'ArrowRight' || c === 'KeyD' || k === 'PageDown') { if (!e.repeat) step(1); }
+    else if (k === 'ArrowLeft' || c === 'KeyA' || k === 'PageUp') { if (!e.repeat) step(-1); }
+    else if (focused && (fwd || k === '+' || k === '=')) zoomView(140, innerWidth / 2, innerHeight / 2);
+    else if (focused && (back || k === '-' || k === '_')) zoomView(-140);
+    else if (fwd || back) { if (mode === 'glide') toWalk(); hold = fwd ? 1 : -1; }
+    else if (k === 'Escape') { if (focused) leave(); }
+    else if (k === 'Enter' && focused) activate(focused);
+    else if (k === '0' && focused) Object.assign(VT, { oy: 0, op: 0, d: vg.d0, u: 0, v: 0 });
     else return;
     e.preventDefault();
   }
-  function keyUp(e) { if (!e) keys.clear(); else { const m = KEYMAP[e.code]; if (m) keys.delete(m); } }
+  function keyUp(e) {
+    if (!e) { hold = 0; return; }
+    const k = e.key, c = e.code;
+    if ((k === 'ArrowUp' || c === 'KeyW') && hold > 0) hold = 0;
+    if ((k === 'ArrowDown' || c === 'KeyS') && hold < 0) hold = 0;
+  }
 
   /* ---------- kích thước ---------- */
   let planPos = [];
@@ -1289,10 +1374,14 @@ function startWorld() {
     planPos = [];
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const zoom = fovT / baseFov;
-    baseFov = w >= h ? 56 : 68; fovT = baseFov * zoom;
-    camera.fov = fovT;
+    baseFov = w >= h ? 56 : 68;
+    camera.fov = baseFov;
     camera.updateProjectionMatrix();
+    if (vg) {
+      const k = VT.d / vg.d0, kc = VC.d / vg.d0;
+      vg = geomOf(vg.pc);
+      VT.d = clamp(k * vg.d0, vg.dMin, vg.dMax); VC.d = clamp(kc * vg.d0, vg.dMin, vg.dMax); panLimit();
+    }
     $$('.pr span').forEach((s, i) => { const r = ROOMS[i]; s.textContent = SMQ.matches ? (r.no || 'Sảnh') : r.short; });
   }
   addEventListener('resize', resize); resize();
@@ -1304,57 +1393,52 @@ function startWorld() {
     bar.style.width = '100%';
     $('#veil').classList.add('gone');
     Object.assign(pose, { x: 0, y: EYE + .12, z: Z_MAX + .2, yaw: 0, pitch: .1 });
-    const to = walkPose(-2.0);
-    if (RM) { Object.assign(pose, to); Object.assign(tp, to); mode = 'free'; }
-    else { glide = { from: { ...pose }, to, t0: performance.now(), dur: 1600, ease: 'expo' }; mode = 'glide'; }
+    glideTo(walkPose(-2.0), 1.6, 'expo');
     const lines = [...$$('.hint .ln>span'), ...$$('.cap .ln>span')];
     if (!RM) {
       lines.forEach((el, i) => el.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 1000, delay: 250 + i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
-      [...$$('.nav > *'), $('.plan'), $('.arrows')].forEach((el, i) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1000, delay: 250 + (lines.length + i) * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+      [...$$('.nav > *'), $('.cta'), $('.plan'), $('.arrows')].forEach((el, i) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1000, delay: 250 + (lines.length + i) * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
     }
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h) route();
+    if (h) route(); else setTimeout(() => showHelp(true), RM ? 300 : 1500);
   }
   setTimeout(intro, 6000);
-  setHint(false);
+  setHint();
 
   /* ---------- vòng lặp ---------- */
-  let last = performance.now(), paused = false, pauseT = 0, curRoom = null, streamT = 0;
+  let last = performance.now(), paused = false, pauseT = 0, streamT = 0;
   const pin = $('.pin');
+  const lerpPose = (a, b, t, ty, tw) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, ty), z: lerp(a.z, b.z, t), pitch: lerp(a.pitch, b.pitch, ty), yaw: lerp(a.yaw, a.yaw + wrapPi(b.yaw - a.yaw), tw) });
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (paused) return;
     if (pauseT && now > pauseT) { paused = true; pauseT = 0; return; }
     if (mode === 'glide' && glide) {
-      const t = clamp((now - glide.t0) / glide.dur, 0, 1), a = glide.from, b = glide.to;
+      const t = clamp((now - glide.t0) / glide.dur, 0, 1);
       const ex = glide.ease === 'expo', io = glide.ease === 'eio';
       const tz = ex ? 1 - 2 ** (-10 * t) : io ? eio(t) : e4(t);
-      const ty = ex ? tz : io ? eio(t) : e3(t), tw = ex ? tz : io ? eio(t) : e2(t);
-      pose.x = lerp(a.x, b.x, tz); pose.z = lerp(a.z, b.z, tz);
-      pose.y = lerp(a.y, b.y, ty); pose.pitch = lerp(a.pitch, b.pitch, ty);
-      pose.yaw = lerp(a.yaw, b.yaw, tw);
-      if (t >= 1) { glide = null; mode = 'free'; Object.assign(tp, pose); }
-    } else if (mode === 'free') {
-      if (keys.size) {
-        unfocus();
-        const f = keys.has('f') - keys.has('b'), s = keys.has('r') - keys.has('l'), t = keys.has('tl') - keys.has('tr');
-        tp.yaw += t * 1.8 * dt;
-        if (f || s) {
-          const n = Math.hypot(f, s), sp = 3.1 * dt / n, sy = Math.sin(tp.yaw), cy = Math.cos(tp.yaw);
-          moveBy((-sy * f + cy * s) * sp, (-cy * f - sy * s) * sp, true);
-          fovT = baseFov; tp.y = eyeY(); tp.pitch += (.03 - tp.pitch) * Math.min(1, dt * 1.5);
-        }
+      Object.assign(pose, lerpPose(glide.from, glide.to, tz, ex ? tz : io ? eio(t) : e3(t), ex ? tz : io ? eio(t) : e2(t)));
+      if (t >= 1) { Object.assign(pose, glide.to); toWalk(); }
+    } else if (mode === 'walk') {
+      if (hold) zT = clamp(zT - hold * 3.4 * dt, Z_MIN, Z_MAX);
+      // đang đi thì từ từ nhìn thẳng lại theo lối đi
+      if ((hold || Math.abs(zT - pose.z) > .08) && !(drag && drag.moved && drag.axis !== 'walk')) {
+        const k = RM ? 1 : 1 - Math.exp(-dt / .5);
+        look.yaw -= look.yaw * k; look.pitch -= look.pitch * k;
       }
-      const kp = RM ? 1 : 1 - Math.exp(-dt / .2), kr = RM ? 1 : 1 - Math.exp(-dt / .085);
-      pose.x += (tp.x - pose.x) * kp; pose.z += (tp.z - pose.z) * kp; pose.y += (tp.y - pose.y) * kp;
-      pose.yaw += (tp.yaw - pose.yaw) * kr; pose.pitch += (tp.pitch - pose.pitch) * kr;
-      // đi quá xa bức tranh đang ngắm thì thôi "ngắm"
-      if (focusAt && Math.hypot(tp.x - focusAt.x, tp.z - focusAt.z) > 5) unfocus();
-    }
-    if (Math.abs(camera.fov - fovT) > .005) {
-      camera.fov += (fovT - camera.fov) * (RM ? 1 : 1 - Math.exp(-dt / .14));
-      camera.updateProjectionMatrix();
+      const kp = RM ? 1 : 1 - Math.exp(-dt / .22), kr = RM ? 1 : 1 - Math.exp(-dt / .085);
+      pose.z += (zT - pose.z) * kp; pose.x -= pose.x * kp; pose.y += (eyeY() - pose.y) * kp;
+      pose.yaw += (look.yaw - pose.yaw) * kr; pose.pitch += (basePitch() + look.pitch - pose.pitch) * kr;
+    } else if (mode === 'view' && vg) {
+      const k = RM ? 1 : 1 - Math.exp(-dt / .12);
+      for (const n in VC) VC[n] += (VT[n] - VC[n]) * k;
+      const to = viewPose(vg, VC);
+      if (vblend) {
+        const t = clamp((now - vblend.t0) / vblend.dur, 0, 1);
+        Object.assign(pose, lerpPose(vblend.from, to, eio(t), eio(t), e2(t)));
+        if (t >= 1) vblend = null;
+      } else Object.assign(pose, to);
     }
     camera.position.set(pose.x, pose.y, pose.z);
     camera.rotation.set(pose.pitch, pose.yaw, 0);
@@ -1365,11 +1449,6 @@ function startWorld() {
     const pr = roomAt(pose.z), pp = planPos[pr.i];
     if (pp) pin.style.left = (pp[0] + clamp((pr.z0 - pose.z) / pr.L, 0, 1) * pp[1]).toFixed(1) + 'px';
     if (now - streamT > 300) { streamT = now; stream(); }
-    if (COARSE && mode === 'free' && focused && !ovOpen) {
-      const rc = rectOf(focused), cx = rc.left + rc.width / 2, cy = rc.top + rc.height * .55;
-      if (cx > 0 && cx < innerWidth && cy > 0 && cy < innerHeight) showPill(focused.kind === 'art' ? 'Chạm để mở dự án' : focused.kind === 'directory' ? 'Chạm để mở danh mục' : 'Chạm để xem', cx, cy, true);
-      else hidePill();
-    }
     renderer.render(scene, camera);
   }
   stream();
@@ -1377,9 +1456,11 @@ function startWorld() {
   requestAnimationFrame(frame);
 
   return {
-    travelTo, step, key, keyUp, returnTo,
+    travelTo, step, key, keyUp, returnTo, tour, leave,
+    zoom: d => { if (focused) zoomView(d * 260, innerWidth / 2, innerHeight / 2); },
+    open: () => { if (focused) activate(focused); },
     room: () => curRoom || ROOMS[0],
-    pauseSoon() { pauseT = performance.now() + 360; keys.clear(); },
+    pauseSoon() { pauseT = performance.now() + 360; hold = 0; },
     resume() { paused = false; pauseT = 0; last = performance.now(); },
   };
 }
