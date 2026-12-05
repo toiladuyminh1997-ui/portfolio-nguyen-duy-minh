@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Nguyễn Duy Minh</title>
+<meta name="description" content="Portfolio của Nguyễn Duy Minh, graphic designer: một bảo tàng cổ điển sáu phòng, mỗi bức tranh là một dự án.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+/* VOICE   occasion: a designer's portfolio, hushed and grand like a picture gallery after hours
+   IDEA    an enfilade of six painted salons (Baroque, Neoclassical, Rococo, Romantic); every framed canvas is a project, the floor plan is the menu
+   PICTURE the walkable WebGL gallery fills the first screen: gilt frames, coffered vaults, rugs leading through arched doorways
+   COLOUR  each room's own wall: crimson damask, Wedgwood blue, celadon, bottle green, rose, Prussian blue; gilt and ivory on top
+   TYPE    Cormorant Garamond for names, plaques and titles; EB Garamond for text and wall labels
+   LAYOUT  laptop: nav top, room caption bottom-left, floor plan bottom-right, arrows mid-left; phone: plan under the nav, caption at the bottom, arrows bottom-right */
+:root{color-scheme:dark;--ivory:#f5ecdd;--ivory2:rgba(245,236,221,.74);--gold:#dcb872;--night:#120d0a;--disp:"Cormorant Garamond","EB Garamond",Georgia,serif;--text:"EB Garamond",Georgia,"Times New Roman",serif;--gilt:linear-gradient(135deg,#6f5019 0%,#e6c97f 16%,#9b7329 32%,#f4dc98 48%,#8a6223 64%,#dcbd73 82%,#684a17 100%)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--ivory);font:17px/1.55 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:35;display:flex;align-items:center;gap:26px;height:66px;padding:0 max(28px,env(safe-area-inset-right)) 0 max(28px,env(safe-area-inset-left));background:linear-gradient(rgba(14,9,6,.86),rgba(14,9,6,.55) 70%,rgba(14,9,6,0));transition:background .3s,color .3s}
+.nav::after{content:"";position:absolute;inset:100% 0 auto;height:40px;background:linear-gradient(rgba(14,9,6,.32),rgba(14,9,6,0));pointer-events:none;transition:opacity .3s}
+body.over .nav::after{opacity:0}
+.logo{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1;min-height:44px;justify-content:center}
+.logo b{font:600 24px/1 var(--disp);letter-spacing:.005em;white-space:nowrap}
+.logo i{font:italic 14.5px/1 var(--text);color:var(--gold)}
+.rooms{display:flex;gap:2px}
+.rooms button{min-height:44px;padding:0 11px;font-size:16px;opacity:.8;border-bottom:1px solid transparent;white-space:nowrap}
+.rooms button:hover,.rooms button[aria-current=true]{opacity:1;border-bottom-color:var(--gold)}
+.nav-r{margin-left:auto;display:flex;gap:8px}
+.nav-r button{min-height:40px;padding:0 16px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:99px;font-size:15.5px;white-space:nowrap;transition:background .2s,color .2s}
+.nav-r button:hover,.nav-r button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
+body.over .nav{background:var(--pbg);color:var(--pink);box-shadow:0 1px 0 color-mix(in srgb,var(--pink) 18%,transparent)}
+body.over .logo i{color:var(--pacc)}
+body.over .rooms button{opacity:.75}
+body.over .nav-r button:hover,body.over .nav-r button[aria-pressed=true]{background:var(--pink);color:var(--pbg)}
+
+/* ---------- gallery ---------- */
+#gallery{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#gallery.drag{cursor:grabbing}
+#gallery.hot{cursor:pointer}
+#gallery canvas{display:block;width:100%;height:100%;outline:none}
+#veil{position:absolute;inset:0;z-index:2;background:var(--night);display:grid;place-items:center;padding:24px;transition:opacity .9s ease-out}
+#veil.gone{opacity:0;pointer-events:none}
+.load{text-align:center;max-width:520px}
+.load b{display:block;font:600 clamp(36px,6vw,64px)/1.02 var(--disp)}
+.load p{margin:10px 0 0;color:var(--gold);font-style:italic;font-size:18px}
+.bar{width:min(320px,70vw);height:2px;background:rgba(245,236,221,.16);margin:22px auto 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.scrim{position:fixed;inset:auto 0 0;height:48vh;background:linear-gradient(rgba(12,8,6,0),rgba(12,8,6,.62) 55%,rgba(12,8,6,.8));pointer-events:none;z-index:12;transition:opacity .3s}
+
+/* ---------- gallery UI ---------- */
+.gui{position:fixed;inset:0;z-index:20;pointer-events:none;transition:opacity .3s,visibility .3s}
+.gui>*{pointer-events:auto}
+body.over .gui,body.over .scrim{opacity:0;visibility:hidden}
+.cap{transition:opacity .35s,visibility .35s}
+body.focus .cap,body.focus .scrim{opacity:0;visibility:hidden}
+.plan,.hint{transition:opacity .35s,visibility .35s,bottom .35s}
+body.focus .plan{opacity:0;visibility:hidden}
+body.focus .hint{bottom:30px}
+.ln{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em;padding-bottom:.06em;margin-bottom:-.06em}
+.ln>span{display:block}
+.cap{position:absolute;left:max(30px,env(safe-area-inset-left));bottom:34px;max-width:min(800px,58vw);pointer-events:none}
+.cap>*{pointer-events:auto}
+.kick{margin:0 0 2px 3px;font:italic 20px/1.3 var(--text);color:var(--gold)}
+.cap h1{margin:0;font:600 clamp(58px,9vw,148px)/.9 var(--disp);letter-spacing:-.012em;white-space:nowrap;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.cap h1.long{font-size:clamp(48px,6.3vw,106px)}
+.rtext{margin:12px 0 0 3px;max-width:46ch;font-size:17px;line-height:1.5;color:var(--ivory2)}
+.go{display:inline-block;margin:14px 0 0 3px;min-height:32px;font-size:16.5px;border-bottom:1px solid var(--gold);padding-bottom:1px}
+.go:hover{color:var(--gold)}
+.arrows{position:absolute;left:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(245,236,221,.72);display:grid;place-items:center;background:rgba(18,12,9,.25);transition:background .25s,color .25s}
+.arrows button:hover{background:var(--ivory);color:var(--night)}
+.arrows svg{width:22px;height:22px}
+.hint{position:absolute;right:30px;bottom:122px;margin:0;text-align:right;font:italic 16.5px/1.5 var(--text);color:var(--ivory2);text-shadow:0 1px 10px rgba(10,6,4,.9),0 0 2px rgba(10,6,4,.8)}
+body.focus .hint{color:var(--ivory)}
+.plan{position:absolute;right:30px;bottom:30px;width:min(460px,36vw)}
+.plan-t{position:relative;display:flex;gap:3px}
+.pr{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-height:44px;min-width:40px;text-align:center}
+.pr .sw{display:block;height:13px;border-radius:2px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(245,236,221,.25);transition:transform .2s}
+.pr:hover .sw{transform:scaleY(1.35)}
+.pr span{font-size:13.5px;line-height:1.15;color:var(--ivory2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(10,6,4,.95),0 0 2px rgba(10,6,4,.8)}
+.pr[aria-current=true] span{color:var(--ivory)}
+.pin{position:absolute;top:-11px;left:0;width:0;height:0;border:7px solid transparent;border-top:9px solid var(--gold);transform:translateX(-50%);pointer-events:none}
+.pill{position:fixed;z-index:26;left:0;top:0;padding:9px 15px;border-radius:99px;background:rgba(20,13,9,.88);border:1px solid rgba(220,184,114,.55);color:var(--ivory);font:italic 15.5px/1 var(--text);pointer-events:none;opacity:0;transition:opacity .14s;white-space:nowrap}
+.pill.on{opacity:1}
+
+/* ---------- overlays ---------- */
+.ov{position:fixed;inset:0;z-index:28;overflow-y:auto;overscroll-behavior:contain;background:var(--pbg);color:var(--pink);opacity:0;transition:opacity .3s;padding-top:66px;-webkit-overflow-scrolling:touch}
+.ov.on{opacity:1}
+.ov[hidden]{display:none}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(26px,4vw,58px) max(5vw,16px) 90px}
+.gilt{display:block;padding:clamp(10px,1.4vw,17px);background:var(--gilt);box-shadow:inset 0 0 0 1px rgba(255,240,200,.35),0 22px 40px -24px rgba(0,0,0,.65)}
+.slip{display:block;padding:clamp(5px,.7vw,9px);background:#ece1c9;box-shadow:inset 0 0 0 2px #5a4115,inset 0 2px 6px rgba(0,0,0,.35)}
+.slip img{display:block;width:100%;height:auto}
+.crumb{margin:0 0 4px;font:italic 19px/1.3 var(--text);color:var(--pacc)}
+.pg-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:start}
+.pg-fig{margin:0;position:sticky;top:96px}
+.pg h2{margin:0;font:600 clamp(46px,6vw,86px)/1 var(--disp);letter-spacing:-.015em;text-wrap:balance}
+.kind{margin:10px 0 0;font:italic 21px/1.35 var(--text);color:var(--pmute)}
+.desc{margin:22px 0 0;max-width:56ch;font-size:18.5px;line-height:1.62}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 26px;margin:28px 0 0;padding:16px 0;border-block:1px solid color-mix(in srgb,var(--pink) 24%,transparent)}
+.meta dt{font-style:italic;color:var(--pmute)}
+.meta dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid var(--pink);border-radius:99px;font-size:17px;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover,.btn.solid{background:var(--pink);color:var(--pbg)}
+.btn.solid:hover{background:var(--pacc);border-color:var(--pacc)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:30px;font-style:italic;color:var(--pmute)}
+.pn button{min-height:44px;font-size:16.5px}
+.pn button:hover{color:var(--pink)}
+.sec{margin:78px 0 4px;font:600 clamp(32px,3.6vw,48px)/1.05 var(--disp);letter-spacing:-.01em}
+.sub{margin:0;color:var(--pmute);font-style:italic}
+.sheets{columns:3 260px;column-gap:18px;margin-top:22px}
+.sheet{display:block;width:100%;margin:0 0 18px;break-inside:avoid;background:color-mix(in srgb,var(--pink) 8%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--pink) 14%,transparent);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sheet:hover{transform:translateY(-4px)}
+.sheet img{display:block;width:100%;height:auto}
+.logo-sheet{background:#ececec}
+.more{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 20px;margin-top:6px;scrollbar-width:thin}
+.card{flex:0 0 200px;scroll-snap-align:start;text-align:left}
+.card .mini{display:block;padding:7px;background:var(--gilt);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.card:hover .mini{transform:translateY(-4px)}
+.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#3a2c22}
+.card b{display:block;margin-top:12px;font:600 22px/1.12 var(--disp)}
+.card i{display:block;margin-top:3px;font-size:15px;line-height:1.35;color:var(--pmute)}
+
+/* catalogue */
+#list{--pbg:#15100c;--pink:#f5ecdd;--pmute:#cdbda6;--pacc:#dcb872}
+.lhead{max-width:1240px;margin:0 auto;padding:clamp(30px,5vw,70px) max(5vw,16px) clamp(24px,3vw,40px)}
+.lhead h2{margin:0;font:600 clamp(48px,7vw,104px)/.95 var(--disp);letter-spacing:-.015em}
+.lhead p{margin:14px 0 0;max-width:60ch;font-size:18px;color:var(--pmute)}
+.lroom{background:var(--rbg);color:var(--rink)}
+.lroom .wrap{padding-block:clamp(36px,5vw,64px)}
+.lroom-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px clamp(16px,3vw,34px);align-items:end}
+.lroom-h .no{font:600 clamp(64px,8vw,124px)/.78 var(--disp);color:var(--racc)}
+.lroom-h h3{margin:0;font:600 clamp(38px,5vw,66px)/1 var(--disp)}
+.lroom-h p{grid-column:2/4;margin:4px 0 0;max-width:62ch;color:var(--rmute)}
+.lroom-h .style{font-style:italic;color:var(--racc);font-size:19px}
+.walk{grid-column:3;grid-row:1;justify-self:end;min-height:44px;padding:0 18px;border:1px solid var(--rink);border-radius:99px;font-size:16px;white-space:nowrap}
+.walk:hover{background:var(--rink);color:var(--rbg)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:30px 22px;margin-top:32px}
+.lgrid .card{--pmute:var(--rmute)}
+
+/* about */
+#about{--pbg:#e9e0cd;--pink:#2b2119;--pmute:#6b5a45;--pacc:#8f6a28}
+.ab-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.oval{display:block;aspect-ratio:4/5;border-radius:50%;padding:clamp(12px,1.6vw,20px);background:var(--gilt);box-shadow:0 24px 46px -26px rgba(40,25,10,.7)}
+.oval img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #5a4115}
+.ab-top h2{margin:0;font:600 clamp(50px,6.4vw,96px)/.98 var(--disp);letter-spacing:-.015em}
+.contact{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 22px;margin:26px 0 0;padding:16px 0;border-block:1px solid rgba(43,33,25,.2)}
+.contact dt{font-style:italic;color:var(--pmute)}
+.contact dd{margin:0;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.tl{margin:22px 0 0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgba(43,33,25,.18)}
+.tl .y{font:600 20px/1.3 var(--disp);color:var(--pacc);white-space:nowrap}
+.tl b{display:block;font-weight:600}
+.tl span{display:block;color:var(--pmute);font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools span{padding:6px 14px;border:1px solid rgba(43,33,25,.35);border-radius:99px;font-size:16px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:22px}
+.photos button{display:block}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 0 0 1px rgba(43,33,25,.18)}
+
+/* lightbox (native scroller) */
+.lb{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:rgba(10,7,5,.96);color:var(--ivory)}
+.lb[hidden]{display:none}
+.lb-s{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lb-s::-webkit-scrollbar{display:none}
+.lb-s figure{flex:0 0 100%;min-width:0;margin:0;display:grid;place-items:center;padding:20px 16px 0;scroll-snap-align:center}
+.lb-s img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);object-fit:contain}
+.lb-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px 18px;flex-wrap:wrap}
+.lb-bar button{min-height:44px;padding:0 18px;border:1px solid rgba(245,236,221,.45);border-radius:99px}
+.lb-bar button:hover{background:var(--ivory);color:var(--night)}
+.lb-c{min-width:5em;text-align:center;font-style:italic;font-variant-numeric:tabular-nums}
+
+.flyer{position:fixed;z-index:45;transform-origin:0 0;background:#2a2019 center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 20px 40px -20px rgba(0,0,0,.6);pointer-events:none}
+.nogl{position:fixed;inset:auto 16px 16px;z-index:40;padding:12px 16px;border-radius:10px;background:#2b1d15;color:var(--ivory);font-size:15.5px}
+
+/* ---------- small screens (same query as the script) ---------- */
+@media (max-width:819px),(orientation:portrait) and (max-width:1100px),(orientation:landscape) and (max-height:500px){
+  .nav{height:58px;gap:12px;padding:0 16px}
+  .ov{padding-top:58px}
+  .rooms{display:none}
+  .logo b{font-size:20.5px}
+  .logo i{font-size:13.5px}
+  .nav-r{gap:6px}
+  .nav-r button{min-height:38px;padding:0 13px;font-size:14.5px}
+  .plan{left:16px;right:16px;top:70px;bottom:auto;width:auto}
+  .pr span{font-size:13px}
+  .cap{left:16px;right:16px;bottom:94px;max-width:none}
+  .kick{font-size:17.5px}
+  .cap h1{font-size:clamp(46px,14.5vw,86px);white-space:normal;line-height:.95}
+  .cap h1.long{font-size:clamp(40px,11.5vw,70px)}
+  .rtext{font-size:15.5px;max-width:40ch}
+  .go{font-size:15.5px}
+  .arrows{left:auto;right:16px;top:auto;bottom:22px;transform:none;flex-direction:row}
+  .arrows button{width:50px;height:50px}
+  .hint{left:16px;right:136px;bottom:24px;text-align:left;font-size:14.5px;line-height:1.4}
+  .pg-top,.ab-top,.cols{grid-template-columns:minmax(0,1fr)}
+  .pg-fig{position:static;max-width:460px}
+  .oval{max-width:340px}
+  .lroom-h{grid-template-columns:auto minmax(0,1fr)}
+  .lroom-h p{grid-column:1/3}
+  .walk{grid-column:1/3;grid-row:auto;justify-self:start;margin-top:10px}
+  .lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .card{flex-basis:160px}
+  .card b{font-size:19.5px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .rtext,.hint{display:none}
+  .cap{bottom:18px;right:auto;max-width:56vw}
+  .cap h1{font-size:min(11vw,22vh);white-space:nowrap}
+  .plan{left:auto;right:16px;top:auto;bottom:84px;width:min(380px,40vw)}
+  .arrows{bottom:18px}
+}
+@media (max-width:420px){
+  .logo i{display:none}
+  .pr span{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <button class="logo" type="button" data-go="sanh" aria-label="Về sảnh chính"><b>Nguyễn Duy Minh</b><i>Bảo tàng tác phẩm</i></button>
+  <nav class="rooms" aria-label="Các phòng trưng bày"></nav>
+  <div class="nav-r">
+    <button type="button" data-go="list" aria-pressed="false">Danh mục</button>
+    <button type="button" data-go="about" aria-pressed="false">Về tôi</button>
+  </div>
+</header>
+
+<main id="gallery" aria-label="Phòng trưng bày 3D. Cuộn hoặc kéo để dạo bước, nhấn vào tranh để xem dự án.">
+  <div id="veil">
+    <div class="load">
+      <b>Bảo tàng tác phẩm<br>Nguyễn Duy Minh</b>
+      <p id="loadmsg">Đang thắp đèn các phòng trưng bày…</p>
+      <div class="bar"><i id="loadbar"></i></div>
+    </div>
+  </div>
+</main>
+<div class="scrim"></div>
+
+<div class="gui">
+  <div class="arrows">
+    <button type="button" data-step="-1" aria-label="Bức tranh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" data-step="1" aria-label="Bức tranh tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="hint"><span class="ln"><span id="h1">Cuộn hoặc kéo để dạo bước</span></span><span class="ln"><span id="h2">Nhấn vào một bức tranh để lại gần</span></span></p>
+  <div class="cap">
+    <p class="kick"><span class="ln"><span id="kick">Bảo tàng tác phẩm · 2019 – 2023</span></span></p>
+    <h1><span class="ln"><span id="rname">Nguyễn Duy Minh</span></span></h1>
+    <p class="rtext"><span class="ln"><span id="rtext">Graphic designer tại Hà Nội. Sáu phòng trưng bày nối tiếp nhau, mỗi bức tranh mở ra một dự án.</span></span></p>
+    <button class="go" type="button" id="golist"><span class="ln"><span>Xem danh mục tác phẩm →</span></span></button>
+  </div>
+  <div class="plan" aria-label="Sơ đồ bảo tàng">
+    <div class="plan-t"></div>
+  </div>
+</div>
+<div class="pill" aria-hidden="true"></div>
+
+<section id="page" class="ov" hidden aria-label="Dự án"></section>
+<section id="list" class="ov" hidden aria-label="Danh mục tác phẩm"></section>
+<section id="about" class="ov" hidden aria-label="Về tôi"></section>
+<div class="lb" hidden role="dialog" aria-label="Xem ảnh lớn"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
