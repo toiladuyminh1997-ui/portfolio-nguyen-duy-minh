@@ -112,6 +112,11 @@
         <div class="eye" id="eye">
           <div class="eye-light"></div>
         </div>
+        <nav class="eye-nav" id="eyeNav" aria-label="Năm lĩnh vực">
+          <span class="en-k">Năm lĩnh vực · chọn để xem</span>
+          <ol id="craftNums"></ol>
+        </nav>
+        <div class="eye-peek" id="eyePeek"></div>
         <div class="iris" id="iris">
           <svg class="iris-ring" viewBox="0 0 200 200" aria-hidden="true">
             <circle cx="100" cy="100" r="97" /><circle cx="100" cy="100" r="91" class="ticks" /><circle cx="100" cy="100" r="86" />
@@ -125,7 +130,7 @@
           </div>
         </div>
       </div>
-      <ol class="craft-nums" id="craftNums"></ol>
+      <ol class="craft-dots" id="craftDots"></ol>
     </div>
   </section>
 
@@ -136,7 +141,7 @@
         <span class="emblem small" data-emblem="star"></span>
         <span class="kicker">Bộ công cụ</span>
         <h2 class="display toolkit-title" data-split>The <em>Toolkit</em></h2>
-        <p class="toolkit-sub" data-reveal>Mỗi công cụ là một khối đa diện, như những bản vẽ khối rỗng Leonardo da Vinci minh hoạ cho cuốn <em>De divina proportione</em>.</p>
+        <p class="toolkit-sub" data-reveal>Mỗi công cụ là một khối đa diện, như những bản vẽ khối rỗng Leonardo da Vinci minh hoạ cho cuốn <em>De divina proportione</em>, ôm lấy một tác phẩm tiêu biểu cho phần việc đó.</p>
       </div>
       <div class="toolkit-track" id="toolTrack"></div>
     </div>
@@ -150,10 +155,23 @@
         <h2 class="display works-title" data-split>Every Work, <br>a <em>Card</em> Drawn</h2>
         <a href="#all-works" class="link-u works-all" data-cursor="Mở">Tất cả tác phẩm (<span id="allCount">37</span>)</a>
       </div>
+      <div class="deck-glow" id="deckGlow" aria-hidden="true"><i></i><i></i></div>
       <div class="deck" id="deck"></div>
+      <div class="deck-info" id="deckInfo"></div>
       <div class="deck-hint"><span>Cuộn để rút bài</span></div>
       <ol class="deck-index" id="deckIndex"></ol>
     </div>
+  </section>
+
+  <!-- V½. FOLDERS -->
+  <section class="folders" id="folders" data-light="0.95">
+    <div class="folders-head">
+      <span class="emblem small" data-emblem="card"></span>
+      <span class="kicker">Thư mục</span>
+      <h2 class="display folders-title" data-split>Open a <em>Folder</em></h2>
+      <p class="folders-sub" data-reveal>Mỗi lĩnh vực một thư mục riêng. Mở ra để xem trọn bộ tác phẩm của lĩnh vực đó.</p>
+    </div>
+    <div class="folder-row" id="folderRow"></div>
   </section>
 
   <!-- VI. JOURNEY -->
@@ -216,13 +234,14 @@
         <a href="#about" data-go="about">Giới thiệu</a>
         <a href="#crafts" data-go="crafts">Lĩnh vực</a>
         <a href="#works" data-go="works">Tác phẩm</a>
+        <a href="#folders" data-go="folders">Thư mục</a>
         <a href="#chronicle" data-go="chronicle">Biên niên</a>
         <a href="#contact" data-go="contact">Liên hệ</a>
       </nav>
-      <nav class="foot-nav">
+      <nav class="foot-nav" id="footFolders">
+        <a href="#all-works">Tất cả tác phẩm</a>
         <a href="https://www.instagram.com/minh.daudinh/" target="_blank" rel="noopener">Instagram</a>
         <a href="mailto:toiladuyminh1997@gmail.com">Email</a>
-        <a href="#all-works">Tất cả tác phẩm</a>
       </nav>
       <div class="foot-center">
         <div class="foot-nums" aria-hidden="true"><span>1997</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>∞</span></div>
@@ -255,6 +274,10 @@
     </header>
     <div class="arch-grid" id="archGrid"></div>
   </div>
+</div>
+
+<div class="panel" id="folder" aria-hidden="true">
+  <div class="panel-in" id="folderIn"></div>
 </div>
 
 <div class="panel" id="project" aria-hidden="true">

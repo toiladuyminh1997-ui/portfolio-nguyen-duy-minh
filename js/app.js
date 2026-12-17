@@ -79,16 +79,30 @@ $('#domeText').setAttribute('lengthAdjust', 'spacing');
 const CRAFT_TXT = {
   '3d': 'Nhân vật, đạo cụ và những thước phim hoạt hình: từ khối thô trong ZBrush tới khung hình trong Unreal.',
   branding: 'Logo, nhận diện và ấn phẩm cho rượu vang, game cờ, sashimi, DJ, cửa hàng mô hình…',
-  gift: 'Quà tặng doanh nghiệp: từ ý tưởng tới tận xưởng sản xuất 7000 hộp quà Tết.',
+  gift: 'Hộp quà cho ngân hàng và doanh nghiệp: từ ý tưởng tới tận xưởng sản xuất 7000 hộp quà Tết.',
   art: 'Sách giáo khoa song ngữ và những bức tranh tự do theo lối cổ điển tả thực.',
   film: 'Thử sức đạo diễn và sản xuất với phim kinh dị ngắn “Trọ”.',
 };
 const cnt = id => P.filter(p => p.cat === id).length;
-const pupil = $('#pupil'), irisSteps = $('#irisSteps'), craftNums = $('#craftNums');
+const CAT_IDX = Object.fromEntries(D.cats.map((c, i) => [c.id, i]));
+// a category's works, featured ones first
+const inCat = id => { const ps = P.filter(p => p.cat === id); return [...ps.filter(p => p.featured), ...ps.filter(p => !p.featured)]; };
+const FD = '#cat-';   // folder route: #cat-<id>
+const pos = p => p.pos || '50% 50%';
+const pupil = $('#pupil'), irisSteps = $('#irisSteps'), craftNums = $('#craftNums'), craftDots = $('#craftDots');
+const eyeNav = $('#eyeNav'), eyePeek = $('#eyePeek');
 D.cats.forEach((c, i) => {
   pupil.appendChild(html(`<img src="img/cat/${c.id}.webp" alt="${c.name}">`));
-  irisSteps.appendChild(html(`<div class="iris-step"><h3>${italicLast(c.name)}<small>${roman(i + 1)} · ${cnt(c.id)} tác phẩm</small></h3><p>${CRAFT_TXT[c.id]}</p></div>`));
-  craftNums.appendChild(html(`<li data-i="${i}"><b>${roman(i + 1)}</b>${c.name}</li>`));
+  irisSteps.appendChild(html(`<div class="iris-step"><h3>${italicLast(c.name)}<small>${roman(i + 1)} · ${cnt(c.id)} tác phẩm</small></h3><p>${CRAFT_TXT[c.id]}</p><a class="link-u iris-open" href="${FD}${c.id}">Mở thư mục ${c.name}</a></div>`));
+  craftNums.appendChild(html(`<li data-i="${i}" data-cursor="Xem"><b>${roman(i + 1)}</b><span>${c.name}</span><sup>${cnt(c.id)}</sup></li>`));
+  craftDots.appendChild(html(`<li data-i="${i}" aria-label="${c.name}">${roman(i + 1)}</li>`));
+  const picks = inCat(c.id).slice(0, 3);
+  eyePeek.appendChild(html(`<div class="peek" data-i="${i}">
+    <span class="pk-k">Tác phẩm tiêu biểu</span>
+    <div class="pk-imgs">${picks.map((p, j) => `<a href="#w-${p.slug}" style="--j:${j}" title="${p.title}" data-cursor="Xem"><img src="${p.thumb}" alt="${p.title}" loading="lazy" style="object-position:${pos(p)}"></a>`).join('')}</div>
+    <span class="pk-names">${picks.map(p => p.title).join(' · ')}</span>
+    <a class="pk-open" href="${FD}${c.id}" data-cursor="Mở">Mở thư mục <b>${cnt(c.id)}</b> →</a>
+  </div>`));
 });
 
 /* ------------------------------------------------------------------ toolkit medallions + polyhedra */
@@ -113,19 +127,24 @@ const SOLIDS = [
   solid([uniq(cyc([1, 1, 1 + Math.SQRT2]).flatMap(signs))]),                           // rhombicuboctahedron
   solid([tetA, tetA.map(p => p.map(x => -x))]),                                        // stella octangula
 ];
+// [tool, what it is used for, a work shown in the medallion]
+// Only Adepta Sororitas is credited to a tool in the CV ("Render by Unreal"); the other pairings
+// match the kind of work and are easy to change here.
 const TOOLS = [
-  ['3ds <i>Max</i>', 'dựng hình hard surface & đạo cụ'],
-  ['Autodesk <i>Maya</i>', 'dựng hình nhân vật & chuyển động'],
-  ['<i>ZBrush</i>', 'điêu khắc chi tiết, nếp áo & giáp trụ'],
-  ['<i>Substance</i>', 'vẽ texture & chất liệu'],
-  ['<i>Marmoset</i>', 'ánh sáng, render & trình bày'],
-  ['Unreal <i>Engine</i>', 'dựng cảnh & render thời gian thực'],
-  ['Adobe <i>Photoshop</i>', 'hậu kỳ, minh hoạ & ấn phẩm'],
+  ['3ds <i>Max</i>', 'dựng hình hard surface & đạo cụ', 'hard-surface'],
+  ['Autodesk <i>Maya</i>', 'dựng hình & làm chuyển động', 'christmas-store-toy'],
+  ['<i>ZBrush</i>', 'điêu khắc chi tiết, nếp áo & giáp trụ', 'grand-inquisitor'],
+  ['<i>Substance</i>', 'vẽ texture & chất liệu', 'samurai'],
+  ['<i>Marmoset</i>', 'ánh sáng, render & trình bày', 'skull'],
+  ['Unreal <i>Engine</i>', 'dựng cảnh & render thời gian thực', 'adepta-sororitas'],
+  ['Adobe <i>Photoshop</i>', 'hậu kỳ, minh hoạ & ấn phẩm', 'free-style'],
 ];
 const toolTrack = $('#toolTrack');
-const medals = TOOLS.map(([name, sub], i) => {
+const POLY = cls => `<svg class="poly ${cls}" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path vector-effect="non-scaling-stroke"/></svg>`;
+const medals = TOOLS.map(([name, sub, slug], i) => {
   const top = name.replace(/<i>(.*?)<\/i>/g, '<tspan class="i">$1</tspan>');
-  const el = html(`<div class="medal">
+  const p = bySlug[slug];
+  const el = html(`<a class="medal" href="#w-${p.slug}" data-cursor="Xem">
     <div class="medal-bg"></div>
     <svg class="txt" viewBox="0 0 600 600" aria-hidden="true">
       <defs><path id="mt${i}" d="M68 300A232 232 0 0 1 532 300"/><path id="mb${i}" d="M38 300A262 262 0 0 0 562 300"/></defs>
@@ -133,11 +152,13 @@ const medals = TOOLS.map(([name, sub], i) => {
       <text class="t-top"><textPath href="#mt${i}" startOffset="50%" text-anchor="middle">${top}</textPath></text>
       <text class="t-bot"><textPath href="#mb${i}" startOffset="50%" text-anchor="middle">${sub}</textPath></text>
     </svg>
-    <svg class="poly" viewBox="-1.25 -1.25 2.5 2.5" aria-hidden="true"><path class="back" vector-effect="non-scaling-stroke"/><path class="front" vector-effect="non-scaling-stroke"/></svg>
-    <span class="m-num">${roman(i + 1)}</span>
-  </div>`);
+    ${POLY('back')}
+    <div class="m-img"><img src="${p.thumb}" alt="${p.title}" loading="lazy" style="object-position:${pos(p)}"></div>
+    ${POLY('front')}
+    <span class="m-cap"><b>${roman(i + 1)}</b><span>${italicLast(p.title)}</span><i>→</i></span>
+  </a>`);
   toolTrack.appendChild(el);
-  return { el, solid: SOLIDS[i % SOLIDS.length], back: $('.back', el), front: $('.front', el), seed: i * 1.7 };
+  return { el, solid: SOLIDS[i % SOLIDS.length], back: $('.poly.back path', el), front: $('.poly.front path', el), seed: i * 1.7 };
 });
 function drawSolid(m, t) {
   const ax = t * .23 + m.seed, ay = t * .31 + m.seed * .6, az = .35;
@@ -159,27 +180,58 @@ function drawSolid(m, t) {
 
 /* ------------------------------------------------------------------ deck */
 const deck = $('#deck'), deckIndex = $('#deckIndex');
-const cardHTML = (p, cls = 'card') => {
-  const logo = p.cat === 'branding' && p.logo;
-  const src = logo ? p.logo : p.thumb;
-  return `<article class="${cls}" data-slug="${p.slug}" data-cursor="Xem">
+// cards show the product shot (the brand logo stays on the project page)
+const cardHTML = (p, cls = 'card') => `<article class="${cls}" data-slug="${p.slug}" data-cursor="Xem">
     <div class="card-face">
       <span class="card-orn t">${ORN}</span>
       <div class="card-top"><span class="card-num">Arcana ${p.num}</span><span class="card-role">${CAT[p.cat].name}</span></div>
-      <div class="card-win${logo ? ' logo' : ''}"><img src="${src}" alt="${p.title}" loading="lazy" style="object-position:${p.pos || '50% 50%'}"></div>
+      <div class="card-win"><img src="${p.thumb}" alt="${p.title}" loading="lazy" style="object-position:${pos(p)}"></div>
       <h3 class="card-title">${italicLast(p.title)}</h3>
       <span class="card-orn b">${ORN}</span>
     </div><div class="shade"></div>${cls === 'mini' ? '<div class="glare"></div>' : ''}
   </article>`;
-};
 const XOFF = [-.55, .5, -.25, .62, -.6, .3, -.4, .55, -.5, .2, -.62, .45];
+const deckInfo = $('#deckInfo'), glowL = $$('#deckGlow i');
 const cards = FEATURED.map((p, i) => {
   const el = html(cardHTML(p));
   deck.appendChild(el);
   deckIndex.appendChild(html(`<li data-i="${i}"><span>${p.title}</span>${p.num}</li>`));
+  deckInfo.appendChild(html(`<div class="di" data-i="${i}">
+    <div class="di-k"><span class="kicker">Arcana ${p.num}</span><a class="kicker" href="${FD}${p.cat}">${CAT[p.cat].full}</a></div>
+    <h3 class="display di-t">${italicLast(p.title)}</h3>
+    <p class="di-d">${p.desc || ''}</p>
+    <dl class="di-m"><div><dt>Vai trò</dt><dd>${p.role}</dd></div><div><dt>${p.note ? 'Cộng tác' : 'Thể loại'}</dt><dd>${p.note || p.tag}</dd></div></dl>
+    <div class="di-b"><a class="btn sm" href="#w-${p.slug}" data-cursor="Xem">Xem tác phẩm</a><a class="link-u" href="${FD}${p.cat}" data-cursor="Mở">Thư mục ${CAT[p.cat].name}</a></div>
+  </div>`));
   return { el, shade: $('.shade', el), p, x: XOFF[i % XOFF.length], rz: ((i * 37) % 11 - 5) * .9 };
 });
+deckIndex.appendChild(html(`<li class="all"><a href="#all-works">Tất cả ${P.length} tác phẩm →</a></li>`));
 $('#allCount').textContent = P.length;
+let glowI = 0;
+function setDeck(i) {
+  $$('li[data-i]', deckIndex).forEach((li, j) => li.classList.toggle('on', j === i));
+  $$('.di', deckInfo).forEach((d, j) => d.classList.toggle('on', j === i));
+  glowI = 1 - glowI;
+  glowL[glowI].style.backgroundImage = `url("${FEATURED[i].thumb}")`;
+  glowL[glowI].classList.add('on'); glowL[1 - glowI].classList.remove('on');
+}
+
+/* ------------------------------------------------------------------ folders (one per category) */
+const folderRow = $('#folderRow');
+D.cats.forEach((c, i) => {
+  const ps = inCat(c.id), papers = ps.slice(0, 3), n = papers.length;
+  folderRow.appendChild(html(`<a class="folder" href="${FD}${c.id}" data-cursor="Mở" data-reveal style="--d:${(i * .08).toFixed(2)}s">
+    <div class="f-back"><span class="f-tab"><b>${roman(i + 1)}</b>${c.name}</span></div>
+    <div class="f-papers">${papers.map((p, j) => `<figure style="--o:${j - (n - 1) / 2};z-index:${j === 1 ? 3 : 1}"><img src="${p.thumb}" alt="" loading="lazy" style="object-position:${pos(p)}"></figure>`).join('')}</div>
+    <div class="f-front">
+      <span class="f-count">${ps.length} tác phẩm</span>
+      <h3 class="display f-title">${italicLast(c.full)}</h3>
+      <span class="f-open">Mở thư mục <i>→</i></span>
+    </div>
+  </a>`));
+});
+const footFolders = $('#footFolders');
+D.cats.slice().reverse().forEach(c => footFolders.prepend(html(`<a href="${FD}${c.id}">Thư mục ${c.name}</a>`)));
 
 /* ------------------------------------------------------------------ marquee */
 const MQ = ['Wineco', 'Việt <em>Úc</em>', 'Tanoshii <em>Figure</em>', 'Chipi', 'Sinso <em>St</em>', 'Arena <em>Multimedia</em>'];
@@ -250,6 +302,7 @@ $('#tarotBack').innerHTML = (() => {
 const MENU = [
   ['Trang <em>chủ</em>', 'top', 'img/cover.webp'], ['Giới <em>thiệu</em>', 'about', 'img/about/minh.webp'],
   ['Lĩnh <em>vực</em>', 'crafts', 'img/cat/contents.webp'], ['Tác <em>phẩm</em>', 'works', 'img/w/adepta-sororitas/thumb.webp'],
+  ['Thư <em>mục</em>', 'folders', 'img/w/epoxy-vnpay/thumb.webp'],
   ['Biên <em>niên</em>', 'chronicle', 'img/about/hobbies-2.webp'], ['Liên <em>hệ</em>', 'contact', 'img/cat/film.webp'],
   ['Toàn bộ <em>bộ bài</em>', '#all-works', 'img/w/higanbana/thumb.webp'],
 ];
@@ -273,14 +326,46 @@ P.forEach(p => archGrid.appendChild(html(cardHTML(p, 'mini'))));
   });
   chips.appendChild(b);
 });
-$$('.mini', archGrid).forEach(m => {
+function tilt(m) {
   m.addEventListener('pointermove', e => {
     const r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     m.style.transform = `rotateY(${(x - .5) * 16}deg) rotateX(${(.5 - y) * 14}deg) translateZ(10px)`;
     m.style.setProperty('--gx', x * 100 + '%'); m.style.setProperty('--gy', y * 100 + '%');
   });
   m.addEventListener('pointerleave', () => { m.style.transform = ''; });
-});
+}
+$$('.mini', archGrid).forEach(tilt);
+
+/* ------------------------------------------------------------------ folder page */
+const folderIn = $('#folderIn');
+function renderFolder(c) {
+  const i = CAT_IDX[c.id], ps = inCat(c.id), next = D.cats[(i + 1) % D.cats.length];
+  folderIn.innerHTML = `
+    <nav class="fd-tabs p-in">${D.cats.map((k, j) => `<a href="${FD}${k.id}"${k.id === c.id ? ' class="on"' : ''}><b>${roman(j + 1)}</b>${k.name}<sup>${cnt(k.id)}</sup></a>`).join('')}<a class="all" href="#all-works">Tất cả<sup>${P.length}</sup></a></nav>
+    <header class="fd-head">
+      <div>
+        <div class="p-kick p-in"><span class="kicker">Thư mục ${roman(i + 1)}</span><span class="kicker">${ps.length} tác phẩm</span></div>
+        <h1 class="display fd-title" data-split>${italicLast(c.full)}</h1>
+        <p class="fd-desc p-in">${CRAFT_TXT[c.id]}</p>
+      </div>
+      <figure class="fd-cover p-in"><img src="img/cat/${c.id}.webp" alt="${c.full}"></figure>
+    </header>
+    <div class="arch-grid fd-grid">${ps.map(p => cardHTML(p, 'mini')).join('')}</div>
+    <a class="p-next" href="${FD}${next.id}" data-cursor="Mở">
+      <span class="kicker">Thư mục tiếp theo · ${roman(CAT_IDX[next.id] + 1)}</span>
+      <div class="p-next-img"><img src="img/cat/${next.id}.webp" alt="" loading="lazy"></div>
+      <span class="display">${italicLast(next.full)}</span>
+    </a>`;
+  split($('.fd-title', folderIn));
+  $$('.mini', folderIn).forEach(tilt);
+  $('#folder').scrollTop = 0;
+  requestAnimationFrame(() => {
+    $('.fd-title', folderIn).classList.add('in');
+    $$('.p-in', folderIn).forEach(el => fObs.observe(el));
+  });
+  document.title = `${c.full} — Nguyễn Duy Minh`;
+}
+const fObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); fObs.unobserve(e.target); } }), { root: $('#folder'), threshold: .05 });
 
 /* ------------------------------------------------------------------ project page */
 const projectIn = $('#projectIn');
@@ -290,7 +375,7 @@ function renderProject(p) {
   const all = [p.cover, ...gal.map(g => g.src)];
   const fourth = p.note ? ['Cộng tác', p.note] : p.year ? ['Năm', p.year] : ['Portfolio', '2019 – 2023'];
   projectIn.innerHTML = `
-    <a class="p-back" href="#all-works">← Toàn bộ bộ bài</a>
+    <a class="p-back" href="${FD}${p.cat}">← Thư mục ${c.name}</a>
     <header class="p-head">
       <div>
         <div class="p-kick p-in"><span class="kicker">Arcana ${p.num}</span><span class="kicker">${c.name}</span></div>
@@ -335,38 +420,45 @@ $('#lbClose').onclick = closeLB; lb.addEventListener('click', e => { if (e.targe
 
 /* ------------------------------------------------------------------ router + navigation */
 const menuBtn = $('#menuBtn'), btnT = $('.ui-btn-t', menuBtn);
-const archive = $('#archive'), project = $('#project');
+const archive = $('#archive'), project = $('#project'), folderP = $('#folder');
+const PANELS = [archive, project, folderP];
 let menuOpen = false;
 function setPanel(el, on) { el.classList.toggle('open', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); }
+function showPanel(el) { PANELS.forEach(p => setPanel(p, p === el)); }
 function toggleMenu(on) { menuOpen = on; setPanel(menu, on); updateLock(); updateBtn(); }
-function panelOpen() { return archive.classList.contains('open') || project.classList.contains('open'); }
+function panelOpen() { return PANELS.some(p => p.classList.contains('open')); }
 function updateLock() { document.body.classList.toggle('lock', menuOpen || panelOpen()); }
 function updateBtn() { btnT.textContent = menuOpen ? 'Đóng' : panelOpen() ? '← Quay lại' : 'Menu'; menuBtn.querySelector('.arr').style.display = menuOpen || panelOpen() ? 'none' : ''; }
-// routes are plain #names (claude.ai artifacts only pass those): #all-works, #w-<slug>
+// routes are plain #names (claude.ai artifacts only pass those): #all-works, #cat-<id>, #w-<slug>
 const ARCH = '#all-works', WP = '#w-';
+const isList = h => h === ARCH || h.startsWith(FD);
 function clearHash() {
   try { history.pushState(null, '', location.pathname + location.search); } catch (e) { location.hash = '#home'; return; }
-  lastHash = ''; backTo = '';
+  lastHash = ''; backTo = ''; folderBack = '';
   route();
 }
 function route() {
   const h = location.hash;
-  if (h.startsWith(WP) && bySlug[h.slice(WP.length)]) { renderProject(bySlug[h.slice(WP.length)]); setPanel(project, true); setPanel(archive, false); }
-  else if (h === ARCH) { setPanel(archive, true); setPanel(project, false); archive.scrollTop = archive.scrollTop || 0; document.title = 'Toàn bộ tác phẩm — Nguyễn Duy Minh'; }
-  else { setPanel(archive, false); setPanel(project, false); document.title = 'Nguyễn Duy Minh — Graphic Design & 3D Portfolio'; }
+  if (h.startsWith(WP) && bySlug[h.slice(WP.length)]) { renderProject(bySlug[h.slice(WP.length)]); showPanel(project); }
+  else if (h.startsWith(FD) && CAT[h.slice(FD.length)]) { renderFolder(CAT[h.slice(FD.length)]); showPanel(folderP); }
+  else if (h === ARCH) { showPanel(archive); document.title = 'Toàn bộ tác phẩm — Nguyễn Duy Minh'; }
+  else { showPanel(null); document.title = 'Nguyễn Duy Minh — Graphic Design & 3D Portfolio'; }
   if (menuOpen) toggleMenu(false);
   closeLB(); updateLock(); updateBtn();
 }
-let lastHash = location.hash, backTo = '';
+// where "← Quay lại" goes: a project returns to the list it was opened from, a folder to the archive
+let lastHash = location.hash, backTo = '', folderBack = '';
 addEventListener('hashchange', () => {
   const h = location.hash;
-  if (h.startsWith(WP)) backTo = lastHash === ARCH ? ARCH : lastHash.startsWith(WP) ? backTo : '';
+  if (h.startsWith(WP)) backTo = isList(lastHash) ? lastHash : lastHash.startsWith(WP) ? backTo : '';
+  if (h.startsWith(FD)) folderBack = lastHash === ARCH ? ARCH : lastHash.startsWith(FD) ? folderBack : '';
   lastHash = h;
   route();
 });
 menuBtn.addEventListener('click', () => {
   if (menuOpen) return toggleMenu(false);
   if (project.classList.contains('open')) { if (backTo) location.hash = backTo; else clearHash(); return; }
+  if (folderP.classList.contains('open')) { if (folderBack) location.hash = folderBack; else clearHash(); return; }
   if (archive.classList.contains('open')) { clearHash(); return; }
   toggleMenu(true);
 });
@@ -473,7 +565,7 @@ void main(){
 
 /* ------------------------------------------------------------------ layout + scroll scenes */
 const S = {};
-['top', 'about', 'crafts', 'toolkit', 'works', 'journey', 'chronicle', 'contact'].forEach(id => S[id] = document.getElementById(id));
+['top', 'about', 'crafts', 'toolkit', 'works', 'folders', 'journey', 'chronicle', 'contact'].forEach(id => S[id] = document.getElementById(id));
 const footer = $('.footer');
 const lightEls = [...Object.values(S), footer];
 const inView = {};
@@ -481,7 +573,7 @@ let L = {}, CH = 500;
 function layout() {
   vw = innerWidth; vh = innerHeight;
   S.works.style.height = (FEATURED.length * 58 + 150) + 'vh';
-  CH = Math.min(vh * .64, vw * 1.05, 640);
+  CH = Math.min(vh * .72, vw * 1.05, 720);
   document.documentElement.style.setProperty('--ch', CH + 'px');
   // toolkit: start off-screen right, end with the last medal centred
   const mw = medals[0].el.offsetWidth;
@@ -502,7 +594,7 @@ let sy = scrollY, ssy = scrollY, light = 0, lightT = 0, spot = 1, ringRY = 0, la
 let started = false, lightBoot = 0;
 const eyePath = $('#eyePath'), iris = $('#iris'), irisRing = $('.iris-ring', iris);
 const orb = $('.orb'), vitru = $('.vitruvian'), domeRot = $('.dome-rot');
-const worksTitle = $('.works-title-wrap'), deckHint = $('.deck-hint');
+const worksTitle = $('.works-title-wrap'), deckHint = $('.deck-hint'), deckGlow = $('#deckGlow');
 const toolHead = $('.toolkit-head');
 let craftStep = -1, deckOn = -1;
 
@@ -544,12 +636,15 @@ function frame(now) {
     iris.style.transform = `scale(${.55 + .45 * smooth(0, .14, p)}) translateY(${mouse.sy * -6}px) translateX(${mouse.sx * 10}px)`;
     iris.style.opacity = smooth(.02, .12, p);
     irisRing.style.transform = `rotate(${p * 120}deg)`;
+    // side panels live on the sand: show them only while the eye is open
+    const sideO = smooth(.55, 1, o);
+    eyeNav.style.opacity = eyePeek.style.opacity = sideO;
+    eyeNav.style.pointerEvents = eyePeek.style.pointerEvents = sideO > .5 ? '' : 'none';
     const st = Math.min(4, Math.max(0, Math.floor((p - .1) / .86 * 5)));
     if (st !== craftStep) {
       craftStep = st;
-      $$('img', pupil).forEach((im, i) => im.classList.toggle('on', i === st));
-      $$('.iris-step', irisSteps).forEach((s, i) => s.classList.toggle('on', i === st));
-      $$('li', craftNums).forEach((s, i) => s.classList.toggle('on', i === st));
+      [$$('img', pupil), $$('.iris-step', irisSteps), $$('li', craftNums), $$('li', craftDots), $$('.peek', eyePeek)]
+        .forEach(list => list.forEach((el, i) => el.classList.toggle('on', i === st)));
     }
   }
 
@@ -576,9 +671,13 @@ function frame(now) {
     const p = prog('works', y), N = cards.length;
     const c = p * (N + .9) - .35;
     const chh = CH, cw = CH * .62;
-    worksTitle.style.opacity = 1 - .72 * smooth(-.2, .55, c);
+    const tO = 1 - smooth(-.25, .45, c);
+    worksTitle.style.opacity = tO;
+    worksTitle.style.visibility = tO < .02 ? 'hidden' : '';
     worksTitle.style.transform = `scale(${1 - .06 * smooth(-.2, 1, c)})`;
     deckHint.style.opacity = 1 - smooth(.2, .8, c);
+    deckInfo.style.opacity = smooth(.3, .85, c);
+    deckGlow.style.opacity = smooth(.1, .8, c);
     cards.forEach((cd, i) => {
       const a = c - i;
       if (a < -.02) { cd.el.classList.remove('vis'); return; }
@@ -594,8 +693,9 @@ function frame(now) {
       cd.el.style.opacity = 1 - smooth(3.6, 4.6, k);
       cd.el.style.pointerEvents = k < 1.2 ? 'auto' : 'none';
     });
-    const on = clamp(Math.floor(c), 0, N - 1);
-    if (on !== deckOn) { deckOn = on; $$('li', deckIndex).forEach((li, i) => li.classList.toggle('on', i === on)); }
+    // a card counts as drawn once it is ~35% of the way in
+    const on = clamp(Math.floor(c + .65) - 1, 0, N - 1);
+    if (on !== deckOn) { deckOn = on; setDeck(on); }
   }
 
   /* journey marquee */
@@ -631,8 +731,9 @@ function frame(now) {
 }
 
 /* craft / deck index clicks */
-craftNums.addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; const i = +li.dataset.i; window.scrollTo({ top: L.crafts.top + (L.crafts.h - vh) * (.1 + (i + .5) / 5 * .86), behavior: 'smooth' }); });
-deckIndex.addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; const i = +li.dataset.i, N = cards.length; window.scrollTo({ top: L.works.top + (L.works.h - vh) * ((i + 1.05 + .35) / (N + .9)), behavior: 'smooth' }); });
+const toCraft = i => window.scrollTo({ top: L.crafts.top + (L.crafts.h - vh) * (.1 + (i + .5) / 5 * .86), behavior: reduce ? 'auto' : 'smooth' });
+[craftNums, craftDots].forEach(el => el.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) toCraft(+li.dataset.i); }));
+deckIndex.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (!li) return; const i = +li.dataset.i, N = cards.length; window.scrollTo({ top: L.works.top + (L.works.h - vh) * ((i + 1.05 + .35) / (N + .9)), behavior: reduce ? 'auto' : 'smooth' }); });
 
 /* ------------------------------------------------------------------ reveal */
 const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
@@ -641,7 +742,7 @@ $$('.facts > div').forEach((d, i) => d.style.setProperty('--d', i * .08 + 's'));
 /* ------------------------------------------------------------------ boot */
 addEventListener('resize', () => { layout(); });
 function preload() {
-  const list = ['img/about/minh.webp', ...FEATURED.slice(0, 4).map(p => p.cat === 'branding' && p.logo ? p.logo : p.thumb), ...D.cats.map(c => `img/cat/${c.id}.webp`)];
+  const list = ['img/about/minh.webp', ...FEATURED.slice(0, 4).map(p => p.thumb), ...D.cats.map(c => `img/cat/${c.id}.webp`)];
   let done = 0; const total = list.length + 1;
   const num = $('#loaderNum'); let shown = 0;
   const tick = () => { const target = Math.round(done / total * 100); if (shown < target) { shown += Math.max(1, Math.round((target - shown) * .12)); num.textContent = shown; } if (shown < 100) requestAnimationFrame(tick); };

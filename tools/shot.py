@@ -2,7 +2,7 @@
 usage: python tools/shot.py URL OUTPREFIX W H spec1 spec2 ...
   spec: '#id@0.5' -> scroll to section id, 50% through its sticky range; 'y=1200' -> absolute; 'hash=#/works' -> route
 """
-import sys, time
+import sys, time, os
 from playwright.sync_api import sync_playwright
 
 url, out, W, H = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
@@ -27,7 +27,7 @@ with sync_playwright() as p:
             pg.evaluate(f"""(() => {{ const el = document.getElementById('{sid}');
                 const top = el.offsetTop, h = el.offsetHeight;
                 window.scrollTo(0, top + Math.max(0, h - innerHeight) * {float(f)}); }})()""")
-            time.sleep(1.8)
+            time.sleep(float(os.environ.get("WAIT", 1.8)))
         elif sp.startswith("click="):
             pg.click(sp[6:]); time.sleep(1.8)
         pg.screenshot(path=f"{out}_{i:02d}.png")
