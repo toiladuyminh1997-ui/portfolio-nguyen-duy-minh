@@ -3,353 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio Nguyễn Duy Minh</title>
-<meta name="description" content="Portfolio của Nguyễn Duy Minh, graphic designer: một bảo tàng cổ điển, mỗi bức tranh là một dự án.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
-<style>
-/* VOICE   occasion: a designer's portfolio, hushed and grand like a picture gallery after hours
-   IDEA    an enfilade of six painted salons (Baroque, Neoclassical, Rococo, Romantic); every framed canvas is a project, the floor plan is the menu
-   PICTURE the walkable WebGL gallery fills the first screen: gilt frames, coffered vaults, rugs leading through arched doorways
-   COLOUR  each room's own wall: crimson damask, Wedgwood blue, celadon, bottle green, rose, Prussian blue; gilt and ivory on top
-   TYPE    Cormorant Garamond for names, plaques and titles; EB Garamond for text and wall labels
-   LAYOUT  laptop: nav top, room caption + 'Xem từng bức tranh' bottom-left, floor plan bottom-right, arrows mid-left; phone: plan under the nav, caption at the bottom, arrows bottom-right.
-           Viewing a painting swaps all of that for one control bar at the bottom centre (‹ title › · − + · Xem dự án · ✕). */
-:root{color-scheme:dark;--ivory:#f5ecdd;--ivory2:rgba(245,236,221,.74);--gold:#dcb872;--night:#120d0a;--disp:"Cormorant Garamond","EB Garamond",Georgia,serif;--text:"EB Garamond",Georgia,"Times New Roman",serif;--gilt:linear-gradient(135deg,#6f5019 0%,#e6c97f 16%,#9b7329 32%,#f4dc98 48%,#8a6223 64%,#dcbd73 82%,#684a17 100%)}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--ivory);font:17px/1.55 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
-a{color:inherit}
-img{max-width:100%}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-/* ---------- nav ---------- */
-.nav{position:fixed;inset:0 0 auto;z-index:35;display:flex;align-items:center;gap:26px;height:66px;padding:0 max(28px,env(safe-area-inset-right)) 0 max(28px,env(safe-area-inset-left));background:linear-gradient(rgba(14,9,6,.86),rgba(14,9,6,.55) 70%,rgba(14,9,6,0));transition:background .3s,color .3s}
-.nav::after{content:"";position:absolute;inset:100% 0 auto;height:40px;background:linear-gradient(rgba(14,9,6,.32),rgba(14,9,6,0));pointer-events:none;transition:opacity .3s}
-body.over .nav::after{opacity:0}
-.logo{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1;min-height:44px;justify-content:center}
-.logo b{font:600 24px/1 var(--disp);letter-spacing:.005em;white-space:nowrap}
-.logo i{font:italic 14.5px/1 var(--text);color:var(--gold)}
-.rooms{display:flex;gap:2px}
-.rooms button{min-height:44px;padding:0 11px;font-size:16px;opacity:.8;border-bottom:1px solid transparent;white-space:nowrap}
-.rooms button:hover,.rooms button[aria-current=true]{opacity:1;border-bottom-color:var(--gold)}
-.nav-r{margin-left:auto;display:flex;gap:8px}
-.nav-r button{min-height:40px;padding:0 16px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:99px;font-size:15.5px;white-space:nowrap;transition:background .2s,color .2s}
-.nav-r button:hover,.nav-r button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
-body.over .nav{background:var(--pbg);color:var(--pink);box-shadow:0 1px 0 color-mix(in srgb,var(--pink) 18%,transparent)}
-body.over .logo i{color:var(--pacc)}
-body.over .rooms button{opacity:.75}
-body.over .nav-r button:hover,body.over .nav-r button[aria-pressed=true]{background:var(--pink);color:var(--pbg)}
-
-/* ---------- gallery ---------- */
-#gallery{position:fixed;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#gallery.drag{cursor:grabbing}
-#gallery.hot{cursor:pointer}
-#gallery canvas{display:block;width:100%;height:100%;outline:none}
-#veil{position:absolute;inset:0;z-index:2;background:var(--night);display:grid;place-items:center;padding:24px;transition:opacity .9s ease-out}
-#veil.gone{opacity:0;pointer-events:none}
-.load{text-align:center;max-width:520px}
-.load b{display:block;font:600 clamp(36px,6vw,64px)/1.02 var(--disp)}
-.load p{margin:10px 0 0;color:var(--gold);font-style:italic;font-size:18px}
-.bar{width:min(320px,70vw);height:2px;background:rgba(245,236,221,.16);margin:22px auto 0}
-.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
-.scrim{position:fixed;inset:auto 0 0;height:48vh;background:linear-gradient(rgba(12,8,6,0),rgba(12,8,6,.62) 55%,rgba(12,8,6,.8));pointer-events:none;z-index:12;transition:opacity .3s}
-
-/* ---------- gallery UI ---------- */
-.gui{position:fixed;inset:0;z-index:20;pointer-events:none;transition:opacity .3s,visibility .3s}
-.gui>*{pointer-events:auto}
-body.over .gui,body.over .scrim{opacity:0;visibility:hidden}
-.cap,.plan,.hint,.arrows{transition:opacity .35s,visibility .35s}
-body.focus .cap,body.focus .scrim,body.focus .plan,body.focus .hint,body.focus .arrows{opacity:0;visibility:hidden}
-.ln{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em;padding-bottom:.06em;margin-bottom:-.06em}
-.ln>span{display:block}
-.cap{position:absolute;left:max(30px,env(safe-area-inset-left));bottom:34px;max-width:min(800px,58vw);pointer-events:none}
-.cap button{pointer-events:auto}
-.hint{pointer-events:none!important}
-.kick{margin:0 0 2px 3px;font:italic 20px/1.3 var(--text);color:var(--gold)}
-.cap h1{margin:0;font:600 clamp(58px,9vw,148px)/.9 var(--disp);letter-spacing:-.012em;white-space:nowrap;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.cap h1.long{font-size:clamp(48px,6.3vw,106px)}
-.rtext{margin:12px 0 0 3px;max-width:46ch;font-size:17px;line-height:1.5;color:var(--ivory2)}
-.go{display:inline-block;min-height:32px;font-size:16.5px;border-bottom:1px solid var(--gold);padding-bottom:1px}
-.go:hover{color:var(--gold)}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:18px 0 0 3px}
-.cta{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;background:var(--ivory);color:var(--night);font-size:17.5px;box-shadow:0 12px 30px -12px rgba(0,0,0,.7);transition:background .2s}
-.cta:hover{background:var(--gold)}
-.cta svg{width:18px;height:18px}
-.hb .hq{display:none}
-
-/* ---------- viewing one painting ---------- */
-.tour{position:absolute;left:50%;bottom:22px;width:max-content;max-width:calc(100vw - 24px);transform:translate(-50%,14px);display:grid;grid-template-columns:46px minmax(150px,300px) 46px 56px 46px auto 46px;grid-template-areas:"hint hint hint hint hint hint hint" "prev info next zo zi open x";align-items:center;gap:6px 8px;padding:9px 12px 12px;border-radius:24px;background:rgba(18,12,9,.8);border:1px solid rgba(220,184,114,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 44px -18px rgba(0,0,0,.75);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
-body.focus .tour{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.t-b{width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,236,221,.5);display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
-.t-b:hover{background:var(--ivory);color:var(--night)}
-.t-b:disabled{opacity:.28;cursor:default;background:none;color:inherit}
-.t-b svg{width:20px;height:20px}
-.t-prev{grid-area:prev}.t-next{grid-area:next}.t-zo{grid-area:zo;justify-self:end}.t-zi{grid-area:zi}.t-x{grid-area:x}
-.t-info{grid-area:info;text-align:center;padding:0 4px}
-#tk{margin:0;font:italic 14px/1.3 var(--text);color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tn{margin:1px 0 0;font:600 22px/1.15 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t-open{grid-area:open;min-height:46px;margin-left:6px;padding:0 20px;border-radius:99px;background:var(--ivory);color:var(--night);font-size:16.5px;white-space:nowrap;transition:background .2s}
-.t-open:hover{background:var(--gold)}
-.t-hint{grid-area:hint;margin:0;text-align:center;font:italic 14px/1.3 var(--text);color:var(--ivory2)}
-
-/* ---------- how-to card ---------- */
-.help{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(10,7,5,.5);opacity:0;transition:opacity .25s}
-.help.on{opacity:1}
-.help[hidden]{display:none}
-.help-c{width:min(540px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;padding:clamp(24px,4vw,38px);border-radius:20px;background:#1b130e;border:1px solid rgba(220,184,114,.42);box-shadow:0 30px 80px -20px rgba(0,0,0,.85);transform:translateY(12px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.help.on .help-c{transform:none}
-.help-c .kick{margin:0 0 4px}
-.help-c h2{margin:0;font:600 clamp(34px,5vw,46px)/1.02 var(--disp);text-wrap:balance}
-.help-l{margin:18px 0 0;padding:0;list-style:none;counter-reset:h}
-.help-l li{position:relative;padding:10px 0 10px 42px;border-top:1px solid rgba(245,236,221,.12);font-size:16.5px;line-height:1.45;color:var(--ivory2);counter-increment:h}
-.help-l li::before{content:counter(h);position:absolute;left:0;top:9px;width:27px;height:27px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:600 16px/1 var(--disp)}
-.help-l b{color:var(--ivory);font-weight:600}
-.help-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.help-a button{min-height:48px;padding:0 22px;border-radius:99px;border:1px solid rgba(245,236,221,.5);font-size:16.5px;transition:background .2s,color .2s}
-.help-a .solid{background:var(--ivory);color:var(--night);border-color:var(--ivory)}
-.help-a .solid:hover{background:var(--gold);border-color:var(--gold)}
-.help-a button:not(.solid):hover{background:rgba(245,236,221,.12)}
-.arrows{position:absolute;left:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
-.arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(245,236,221,.72);display:grid;place-items:center;background:rgba(18,12,9,.25);transition:background .25s,color .25s}
-.arrows button:hover{background:var(--ivory);color:var(--night)}
-.arrows svg{width:22px;height:22px}
-.hint{position:absolute;right:30px;bottom:122px;margin:0;text-align:right;font:italic 16.5px/1.5 var(--text);color:var(--ivory2);text-shadow:0 1px 10px rgba(10,6,4,.9),0 0 2px rgba(10,6,4,.8)}
-.plan{position:absolute;right:30px;bottom:30px;width:min(460px,36vw)}
-.plan-t{position:relative;display:flex;gap:3px}
-.pr{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-height:44px;min-width:40px;text-align:center}
-.pr .sw{display:block;height:13px;border-radius:2px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(245,236,221,.25);transition:transform .2s}
-.pr:hover .sw{transform:scaleY(1.35)}
-.pr span{font-size:13.5px;line-height:1.15;color:var(--ivory2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(10,6,4,.95),0 0 2px rgba(10,6,4,.8)}
-.pr[aria-current=true] span{color:var(--ivory)}
-.pin{position:absolute;top:-11px;left:0;width:0;height:0;border:7px solid transparent;border-top:9px solid var(--gold);transform:translateX(-50%);pointer-events:none}
-.pill{position:fixed;z-index:26;left:0;top:0;padding:9px 15px;border-radius:99px;background:rgba(20,13,9,.88);border:1px solid rgba(220,184,114,.55);color:var(--ivory);font:italic 15.5px/1 var(--text);pointer-events:none;opacity:0;transition:opacity .14s;white-space:nowrap}
-.pill.on{opacity:1}
-
-/* ---------- overlays ---------- */
-.ov{position:fixed;inset:0;z-index:28;overflow-y:auto;overscroll-behavior:contain;background:var(--pbg);color:var(--pink);opacity:0;transition:opacity .3s;padding-top:66px;-webkit-overflow-scrolling:touch}
-.ov.on{opacity:1}
-.ov[hidden]{display:none}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(26px,4vw,58px) max(5vw,16px) 90px}
-.gilt{display:block;padding:clamp(10px,1.4vw,17px);background:var(--gilt);box-shadow:inset 0 0 0 1px rgba(255,240,200,.35),0 22px 40px -24px rgba(0,0,0,.65)}
-.slip{display:block;padding:clamp(5px,.7vw,9px);background:#ece1c9;box-shadow:inset 0 0 0 2px #5a4115,inset 0 2px 6px rgba(0,0,0,.35)}
-.slip img{display:block;width:100%;height:auto}
-.crumb{margin:0 0 4px;font:italic 19px/1.3 var(--text);color:var(--pacc)}
-.pg-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:start}
-.pg-fig{margin:0;position:sticky;top:96px}
-.pg h2{margin:0;font:600 clamp(46px,6vw,86px)/1 var(--disp);letter-spacing:-.015em;text-wrap:balance}
-.kind{margin:10px 0 0;font:italic 21px/1.35 var(--text);color:var(--pmute)}
-.desc{margin:22px 0 0;max-width:56ch;font-size:18.5px;line-height:1.62}
-.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 26px;margin:28px 0 0;padding:16px 0;border-block:1px solid color-mix(in srgb,var(--pink) 24%,transparent)}
-.meta dt{font-style:italic;color:var(--pmute)}
-.meta dd{margin:0}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid var(--pink);border-radius:99px;font-size:17px;text-decoration:none;transition:background .2s,color .2s}
-.btn:hover,.btn.solid{background:var(--pink);color:var(--pbg)}
-.btn.solid:hover{background:var(--pacc);border-color:var(--pacc)}
-.pn{display:flex;justify-content:space-between;gap:16px;margin-top:30px;font-style:italic;color:var(--pmute)}
-.pn button{min-height:44px;font-size:16.5px}
-.pn button:hover{color:var(--pink)}
-.sec{margin:78px 0 4px;font:600 clamp(32px,3.6vw,48px)/1.05 var(--disp);letter-spacing:-.01em}
-.sub{margin:0;color:var(--pmute);font-style:italic}
-.sheets{columns:3 260px;column-gap:18px;margin-top:22px}
-.sheet{display:block;width:100%;margin:0 0 18px;break-inside:avoid;background:color-mix(in srgb,var(--pink) 8%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--pink) 14%,transparent);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.sheet:hover{transform:translateY(-4px)}
-.sheet img{display:block;width:100%;height:auto}
-.logo-sheet{background:#ececec}
-.more{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 20px;margin-top:6px;scrollbar-width:thin}
-.card{flex:0 0 200px;scroll-snap-align:start;text-align:left}
-.card .mini{display:block;padding:7px;background:var(--gilt);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.card:hover .mini{transform:translateY(-4px)}
-.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#2b211b}
-.card b{display:block;margin-top:12px;font:600 22px/1.12 var(--disp)}
-.card i{display:block;margin-top:3px;font-size:15px;line-height:1.35;color:var(--pmute)}
-
-/* catalogue */
-#list{--pbg:#15100c;--pink:#f5ecdd;--pmute:#cdbda6;--pacc:#dcb872}
-.lhead{max-width:1240px;margin:0 auto;padding:clamp(30px,5vw,70px) max(5vw,16px) clamp(24px,3vw,40px)}
-.lhead h2{margin:0;font:600 clamp(48px,7vw,104px)/.95 var(--disp);letter-spacing:-.015em}
-.lhead p{margin:14px 0 0;max-width:60ch;font-size:18px;color:var(--pmute)}
-.lroom{background:var(--rbg);color:var(--rink)}
-.lroom .wrap{padding-block:clamp(36px,5vw,64px)}
-.lroom-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px clamp(16px,3vw,34px);align-items:end}
-.lroom-h .no{font:600 clamp(64px,8vw,124px)/.78 var(--disp);color:var(--racc)}
-.lroom-h h3{margin:0;font:600 clamp(38px,5vw,66px)/1 var(--disp)}
-.lroom-h p{grid-column:2/4;margin:4px 0 0;max-width:62ch;color:var(--rmute)}
-.lroom-h .style{font-style:italic;color:var(--racc);font-size:19px}
-.walk{grid-column:3;grid-row:1;justify-self:end;min-height:44px;padding:0 18px;border:1px solid var(--rink);border-radius:99px;font-size:16px;white-space:nowrap}
-.walk:hover{background:var(--rink);color:var(--rbg)}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:30px 22px;margin-top:32px}
-.lgrid .card{--pmute:var(--rmute)}
-
-/* about */
-#about{--pbg:#e9e0cd;--pink:#2b2119;--pmute:#6b5a45;--pacc:#8f6a28}
-.ab-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
-.oval{display:block;aspect-ratio:4/5;border-radius:50%;padding:clamp(12px,1.6vw,20px);background:var(--gilt);box-shadow:0 24px 46px -26px rgba(40,25,10,.7)}
-.oval img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #5a4115}
-.ab-top h2{margin:0;font:600 clamp(50px,6.4vw,96px)/.98 var(--disp);letter-spacing:-.015em}
-.contact{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 22px;margin:26px 0 0;padding:16px 0;border-block:1px solid rgba(43,33,25,.2)}
-.contact dt{font-style:italic;color:var(--pmute)}
-.contact dd{margin:0;overflow-wrap:anywhere}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
-.tl{margin:22px 0 0;padding:0;list-style:none}
-.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid rgba(43,33,25,.18)}
-.tl .y{font:600 20px/1.3 var(--disp);color:var(--pacc);white-space:nowrap}
-.tl b{display:block;font-weight:600}
-.tl span{display:block;color:var(--pmute);font-size:16px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tools span{padding:6px 14px;border:1px solid rgba(43,33,25,.35);border-radius:99px;font-size:16px}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:22px}
-.photos button{display:block}
-.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 0 0 1px rgba(43,33,25,.18)}
-
-/* lightbox (native scroller) */
-.lb{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:rgba(10,7,5,.96);color:var(--ivory)}
-.lb[hidden]{display:none}
-.lb-s{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
-.lb-s::-webkit-scrollbar{display:none}
-.lb-s figure{flex:0 0 100%;min-width:0;margin:0;display:grid;place-items:center;padding:20px 16px 0;scroll-snap-align:center}
-.lb-s img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);object-fit:contain}
-.lb-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px 18px;flex-wrap:wrap}
-.lb-bar button{min-height:44px;padding:0 18px;border:1px solid rgba(245,236,221,.45);border-radius:99px}
-.lb-bar button:hover{background:var(--ivory);color:var(--night)}
-.lb-c{min-width:5em;text-align:center;font-style:italic;font-variant-numeric:tabular-nums}
-
-.flyer{position:fixed;z-index:45;transform-origin:0 0;background:#2a2019 center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 20px 40px -20px rgba(0,0,0,.6);pointer-events:none}
-.nogl{position:fixed;inset:auto 16px 16px;z-index:40;padding:12px 16px;border-radius:10px;background:#2b1d15;color:var(--ivory);font-size:15.5px}
-
-/* ---------- small screens (same query as the script) ---------- */
-@media (max-width:819px),(orientation:portrait) and (max-width:1100px),(orientation:landscape) and (max-height:500px){
-  .nav{height:58px;gap:12px;padding:0 16px}
-  .ov{padding-top:58px}
-  .rooms{display:none}
-  .logo b{font-size:20.5px}
-  .logo i{font-size:13.5px}
-  .nav-r{gap:6px}
-  .nav-r button{min-height:38px;padding:0 13px;font-size:14.5px}
-  .plan{left:16px;right:16px;top:70px;bottom:auto;width:auto}
-  .pr span{font-size:13px}
-  .cap{left:16px;right:16px;bottom:94px;max-width:none}
-  .kick{font-size:17.5px}
-  .cap h1{font-size:clamp(46px,14.5vw,86px);white-space:normal;line-height:.95}
-  .cap h1.long{font-size:clamp(40px,11.5vw,70px)}
-  .rtext{font-size:15.5px;max-width:40ch}
-  .go{font-size:15.5px}
-  .cta-row{margin-top:14px;gap:8px 18px}
-  .cta{min-height:46px;padding:0 20px;font-size:16.5px}
-  .hb{width:38px;padding:0!important;justify-content:center;display:inline-flex;align-items:center}
-  .hb .hl{display:none}
-  .hb .hq{display:inline;font-size:17px}
-  .tour{left:10px;right:10px;width:auto;max-width:none;bottom:max(10px,env(safe-area-inset-bottom));transform:translateY(14px);grid-template-columns:44px 44px minmax(0,1fr) 44px;grid-template-areas:"hint hint hint hint" "prev info info next" "zo zi open x";gap:8px;padding:9px 10px 10px}
-  body.focus .tour{transform:none}
-  .t-b{width:44px;height:44px}
-  .t-zo{margin-left:0}
-  .t-open{margin-left:0;padding:0 14px;font-size:16px}
-  #tn{font-size:20px}
-  .t-hint{font-size:13.5px}
-  .arrows{left:auto;right:16px;top:auto;bottom:22px;transform:none;flex-direction:row}
-  .arrows button{width:50px;height:50px}
-  .hint{left:16px;right:136px;bottom:24px;text-align:left;font-size:14.5px;line-height:1.4}
-  .pg-top,.ab-top,.cols{grid-template-columns:minmax(0,1fr)}
-  .pg-fig{position:static;max-width:460px}
-  .oval{max-width:340px}
-  .lroom-h{grid-template-columns:auto minmax(0,1fr)}
-  .lroom-h p{grid-column:1/3}
-  .walk{grid-column:1/3;grid-row:auto;justify-self:start;margin-top:10px}
-  .lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
-  .card{flex-basis:160px}
-  .card b{font-size:19.5px}
-}
-@media (orientation:landscape) and (max-height:500px){
-  .rtext,.hint{display:none}
-  .cap{bottom:18px;right:auto;max-width:56vw}
-  .cap h1{font-size:min(11vw,22vh);white-space:nowrap}
-  .plan{left:auto;right:16px;top:auto;bottom:84px;width:min(380px,40vw)}
-  .arrows{bottom:18px}
-  .tour{left:50%;right:auto;width:min(760px,calc(100vw - 20px));transform:translate(-50%,14px);grid-template-columns:44px minmax(0,1fr) 44px 52px 44px auto 44px;grid-template-areas:"prev info next zo zi open x";gap:6px}
-  body.focus .tour{transform:translate(-50%,0)}
-  .t-hint{display:none}
-  .help-l li{padding-block:6px;font-size:15px}
-}
-@media (max-width:420px){
-  .logo i{display:none}
-  .pr span{font-size:12px}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-</style>
+<title>Nguyễn Duy Minh — Graphic Design &amp; 3D Portfolio</title>
+<meta name="claude:search" content="A dark, scroll-driven portfolio site for a graphic designer and 3D artist, set on lit plaster with Renaissance-style line drawings, serif headings and a rotating name ring. Visitors scroll through an intro, an eye-shaped panel of five crafts, polyhedron medallions for software tools, a deck of tarot-style cards for selected works, a timeline on sand-coloured paper and a contact card. Each card opens a project page with a photo gallery and lightbox; an archive lists every work with category filters.">
+<meta name="description" content="Portfolio 2019 – 2023 của Nguyễn Duy Minh: 3D Modeling & Texture, Branding, Gift box, Art & Illustration và phim ngắn.">
+<meta name="theme-color" content="#151515">
+<meta property="og:title" content="Nguyễn Duy Minh — Graphic Design & 3D">
+<meta property="og:description" content="37 tác phẩm: 3D, Branding, Gift box, Art & Illustration, Short movie.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toiladuyminh1997-ui.github.io/portfolio-nguyen-duy-minh/">
+<meta property="og:image" content="https://toiladuyminh1997-ui.github.io/portfolio-nguyen-duy-minh/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23151515'/%3E%3Cpath d='M20 50V24a12 12 0 0 1 24 0v26z' fill='none' stroke='%23d9d6cf' stroke-width='2.5'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='15' fill='%23d9d6cf'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header class="nav">
-  <button class="logo" type="button" data-go="sanh" aria-label="Về sảnh chính"><b>Nguyễn Duy Minh</b><i>Bảo tàng tác phẩm</i></button>
-  <nav class="rooms" aria-label="Các phòng trưng bày"></nav>
-  <div class="nav-r">
-    <button type="button" data-go="list" aria-pressed="false">Danh mục</button>
-    <button type="button" data-go="about" aria-pressed="false">Về tôi</button>
-    <button type="button" class="hb" data-help="open" aria-label="Hướng dẫn tham quan"><span class="hl">Hướng dẫn</span><span class="hq" aria-hidden="true">?</span></button>
+<body class="is-loading">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bg-fallback" aria-hidden="true"></div>
+
+<!-- preloader: shuffling the deck -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-card">
+    <svg viewBox="0 0 120 190" class="loader-svg">
+      <rect x="2" y="2" width="116" height="186" rx="6" />
+      <rect x="9" y="9" width="102" height="172" rx="3" />
+      <path d="M30 150V78a30 30 0 0 1 60 0v72z" />
+      <circle cx="60" cy="96" r="13" />
+      <path d="M60 60v-8M60 140v8M24 96h-8M96 96h8" />
+    </svg>
+    <div class="loader-num"><span id="loaderNum">0</span></div>
   </div>
+  <p class="loader-label">Đang xáo bài…</p>
+</div>
+
+<!-- fixed frame UI -->
+<div class="frame" aria-hidden="true"></div>
+<header class="ui">
+  <button class="ui-tl ui-btn" id="menuBtn" data-cursor="Menu"><span class="ui-btn-t">Menu</span> <i class="arr">→</i></button>
+  <a class="ui-tr" href="#contact" data-go="contact">[ Liên hệ ]</a>
+  <a class="ring-logo" href="#top" data-go="top" aria-label="Nguyễn Duy Minh — về đầu trang">
+    <span class="ring" id="ring"></span>
+  </a>
+  <div class="ui-bl">Duy Minh<br>©2026 Graphic Design · 3D</div>
+  <a class="ui-br" href="https://www.instagram.com/minh.daudinh/" target="_blank" rel="noopener">Instagram</a>
 </header>
 
-<main id="gallery" aria-label="Phòng trưng bày 3D. Cuộn để đi, kéo để nhìn quanh, nhấn vào tranh để xem gần.">
-  <div id="veil">
-    <div class="load">
-      <b>Bảo tàng tác phẩm<br>Nguyễn Duy Minh</b>
-      <p id="loadmsg">Đang thắp đèn các phòng trưng bày…</p>
-      <div class="bar"><i id="loadbar"></i></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><b class="cursor-t"></b></span></div>
+
+<main id="main">
+
+  <!-- I. HERO -->
+  <section class="hero" id="top" data-light="1">
+    <svg class="vitruvian" viewBox="-500 -500 1000 1000" aria-hidden="true">
+      <circle r="470" /><circle r="430" /><rect x="-332" y="-332" width="664" height="664" />
+      <path d="M-470 0H470M0-470V470M-332-332L332 332M332-332L-332 332" />
+      <circle r="235" /><circle cy="-235" r="235" /><circle cy="235" r="235" /><circle cx="-235" r="235" /><circle cx="235" r="235" />
+    </svg>
+    <div class="orb">
+      <div class="orb-glass"></div>
+      <h1 class="display hero-title" data-split>Where <em>Stories</em><br>Take <em>Form</em></h1>
+      <div class="hero-foot">
+        <a href="#works" class="link-u" data-go="works" data-cursor="Xem">Xem tác phẩm</a>
+        <p>Nguyễn Duy Minh — Graphic Designer &amp; 3D Artist tại Hà Nội. Mình kể chuyện bằng hình khối 3D, nhận diện thương hiệu và những hộp quà được chăm chút tới từng chi tiết.</p>
+        <span class="emblem" data-emblem="eye"></span>
+      </div>
     </div>
-  </div>
+    <div class="scroll-hint"><span>Cuộn xuống</span><i></i></div>
+  </section>
+
+  <!-- II. ABOUT -->
+  <section class="about" id="about" data-light="0.85">
+    <div class="dome">
+      <svg class="dome-svg" viewBox="0 0 1000 1000" aria-hidden="true">
+        <defs><path id="domeArc" d="M80 500a420 420 0 1 1 840 0a420 420 0 1 1 -840 0" /></defs>
+        <circle cx="500" cy="500" r="455" class="dome-c" />
+        <circle cx="500" cy="500" r="385" class="dome-c" />
+        <g class="dome-rot"><text><textPath href="#domeArc" id="domeText"></textPath></text></g>
+      </svg>
+    </div>
+    <div class="about-inner">
+      <h2 class="display about-title" data-split>Who am <em>I?</em></h2>
+      <p class="about-aside" data-reveal>(Giới thiệu đi nào!!!)</p>
+      <div class="about-grid">
+        <figure class="arch-photo" data-reveal>
+          <img src="img/about/minh.webp" alt="Chân dung Nguyễn Duy Minh" loading="lazy">
+          <figcaption>Nguyễn Duy Minh</figcaption>
+        </figure>
+        <div class="about-text">
+          <p class="lead" data-reveal>Xin chào, mình là <em>Nguyễn Duy Minh</em>, một chàng Nhân Mã đời 1997. Hiện mình làm Graphic Design Product và đang thử sức với vai trò hoạ sĩ không chuyên trong mảng phim hoạt hình. Phong cách mình yêu thích là các tác phẩm cổ điển tả thực. Ngoài ra, mình còn là một <em>Tarot Reader</em>.</p>
+          <dl class="facts" data-reveal>
+            <div><dt>Học vấn</dt><dd>Arena Multimedia, 2020 – 2023<br><span>2D Graphic Design · Movie · 3D Modeling</span></dd></div>
+            <div><dt>Hiện tại</dt><dd>Graphic Design Product<br><span>Hoạ sĩ phim hoạt hình · Tarot Reader</span></dd></div>
+            <div><dt>Liên hệ</dt><dd><a href="mailto:toiladuyminh1997@gmail.com">toiladuyminh1997@gmail.com</a><br><a href="https://www.instagram.com/minh.daudinh/" target="_blank" rel="noopener">@minh.daudinh</a></dd></div>
+          </dl>
+          <a href="#chronicle" class="link-u" data-go="chronicle" data-reveal data-cursor="Đọc">Đọc biên niên</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- III. CRAFTS (eye) -->
+  <section class="crafts" id="crafts" data-light="0.95">
+    <div class="crafts-sticky">
+      <div class="eye-wrap">
+        <div class="eye" id="eye">
+          <div class="eye-light"></div>
+        </div>
+        <div class="iris" id="iris">
+          <svg class="iris-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="97" /><circle cx="100" cy="100" r="91" class="ticks" /><circle cx="100" cy="100" r="86" />
+          </svg>
+          <div class="iris-in">
+            <span class="kicker">Lĩnh vực</span>
+            <h2 class="display iris-title">Five <em>Crafts</em></h2>
+            <p class="iris-intro">Năm lĩnh vực, một cách nhìn: mọi thứ mình làm đều bắt đầu từ một câu chuyện.</p>
+            <div class="pupil" id="pupil"></div>
+            <div class="iris-steps" id="irisSteps"></div>
+          </div>
+        </div>
+      </div>
+      <ol class="craft-nums" id="craftNums"></ol>
+    </div>
+  </section>
+
+  <!-- IV. TOOLKIT -->
+  <section class="toolkit" id="toolkit" data-light="0.9">
+    <div class="toolkit-sticky">
+      <div class="toolkit-head">
+        <span class="emblem small" data-emblem="star"></span>
+        <span class="kicker">Bộ công cụ</span>
+        <h2 class="display toolkit-title" data-split>The <em>Toolkit</em></h2>
+        <p class="toolkit-sub" data-reveal>Mỗi công cụ là một khối đa diện, như những bản vẽ khối rỗng Leonardo da Vinci minh hoạ cho cuốn <em>De divina proportione</em>.</p>
+      </div>
+      <div class="toolkit-track" id="toolTrack"></div>
+    </div>
+  </section>
+
+  <!-- V. WORKS (card stack) -->
+  <section class="works" id="works" data-light="1.05">
+    <div class="works-sticky">
+      <div class="works-title-wrap">
+        <span class="kicker">Tác phẩm chọn lọc</span>
+        <h2 class="display works-title" data-split>Every Work, <br>a <em>Card</em> Drawn</h2>
+        <a href="#all-works" class="link-u works-all" data-cursor="Mở">Tất cả tác phẩm (<span id="allCount">37</span>)</a>
+      </div>
+      <div class="deck" id="deck"></div>
+      <div class="deck-hint"><span>Cuộn để rút bài</span></div>
+      <ol class="deck-index" id="deckIndex"></ol>
+    </div>
+  </section>
+
+  <!-- VI. JOURNEY -->
+  <section class="journey" id="journey" data-light="0.8">
+    <div class="journey-head">
+      <span class="emblem" data-emblem="sun"></span>
+      <h2 class="display journey-title" data-split>The <em>Journey</em></h2>
+      <div class="journey-years" data-reveal><span>2019</span><p class="display">Năm năm<br><em>làm nghề</em></p><span>2023</span></div>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee" id="marquee"></div>
+      <a href="#chronicle" class="marquee-btn" data-go="chronicle" data-cursor="Đọc"><span>Biên niên</span></a>
+    </div>
+  </section>
+
+  <!-- VII. CHRONICLE (sand) -->
+  <section class="chronicle" id="chronicle" data-light="0.6">
+    <div class="torn torn-top" aria-hidden="true"></div>
+    <div class="chron-inner">
+      <div class="chron-head">
+        <span class="emblem small dark" data-emblem="moon"></span>
+        <span class="kicker">Biên niên</span>
+        <h2 class="display chron-title"><em>Minh's</em> <span class="scramble" id="scramble"></span> Chronicle</h2>
+      </div>
+      <div class="chron-table" id="chronTable">
+        <div class="chron-th"><span>Năm</span><span>Dấu mốc</span></div>
+      </div>
+      <div class="chron-gallery">
+        <div class="cg-row">
+          <h3 class="cg-label">Giải thưởng<small>Arena Honoring</small></h3>
+          <div class="cg-imgs" id="awards"></div>
+        </div>
+        <div class="cg-row">
+          <h3 class="cg-label">Sở thích &amp; kỹ năng khác<small>Tarot · Bắn cung · Guitar</small></h3>
+          <div class="cg-imgs" id="hobbies"></div>
+        </div>
+      </div>
+    </div>
+    <div class="torn torn-bottom" aria-hidden="true"></div>
+  </section>
+
+  <!-- VIII. CONTACT -->
+  <section class="contact" id="contact" data-light="1">
+    <div class="tarot-back" aria-hidden="true" id="tarotBack"></div>
+    <h2 class="display contact-title" data-split>Draw the <em>Next</em> Card</h2>
+    <p class="contact-text" data-reveal>Có một thương hiệu cần kể, một hộp quà cần làm hay một nhân vật cần thành hình? Gửi cho mình vài dòng nhé.</p>
+    <div class="contact-btns" data-reveal>
+      <a class="btn" href="mailto:toiladuyminh1997@gmail.com" data-cursor="Viết">Gửi email</a>
+      <a class="btn ghost" href="https://www.instagram.com/minh.daudinh/" target="_blank" rel="noopener" data-cursor="Mở">Instagram</a>
+    </div>
+    <p class="contact-mail" data-reveal>toiladuyminh1997@gmail.com · @minh.daudinh</p>
+  </section>
+
+  <!-- footer -->
+  <footer class="footer" data-light="0.55">
+    <div class="mountains" aria-hidden="true"></div>
+    <div class="foot-grid">
+      <nav class="foot-nav">
+        <a href="#top" data-go="top">Trang chủ</a>
+        <a href="#about" data-go="about">Giới thiệu</a>
+        <a href="#crafts" data-go="crafts">Lĩnh vực</a>
+        <a href="#works" data-go="works">Tác phẩm</a>
+        <a href="#chronicle" data-go="chronicle">Biên niên</a>
+        <a href="#contact" data-go="contact">Liên hệ</a>
+      </nav>
+      <nav class="foot-nav">
+        <a href="https://www.instagram.com/minh.daudinh/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:toiladuyminh1997@gmail.com">Email</a>
+        <a href="#all-works">Tất cả tác phẩm</a>
+      </nav>
+      <div class="foot-center">
+        <div class="foot-nums" aria-hidden="true"><span>1997</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>∞</span></div>
+        <p class="display foot-name">Nguyễn <em>Duy Minh</em></p>
+      </div>
+      <a class="foot-card" href="#all-works">
+        <span class="fc-t">Portfolio<br>2019 — 2023</span>
+        <span class="fc-s">3D · Branding · Gift box<br>Art &amp; Illustration · Short movie</span>
+        <span class="fc-ico" data-emblem="card"></span>
+      </a>
+    </div>
+    <div class="foot-bottom"><span>Hà Nội, Việt Nam</span><span>© 2026 Nguyễn Duy Minh</span></div>
+  </footer>
 </main>
-<div class="scrim"></div>
 
-<div class="gui">
-  <div class="arrows">
-    <button type="button" data-step="-1" aria-label="Bức tranh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button type="button" data-step="1" aria-label="Bức tranh tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-  <p class="hint"><span class="ln"><span id="h1">Cuộn chuột để đi, kéo chuột để nhìn quanh</span></span><span class="ln"><span id="h2">Nhấn vào tranh để xem gần</span></span></p>
-  <div class="cap">
-    <p class="kick"><span class="ln"><span id="kick">Bảo tàng tác phẩm · 2019 – 2023</span></span></p>
-    <h1><span class="ln"><span id="rname">Nguyễn Duy Minh</span></span></h1>
-    <p class="rtext"><span class="ln"><span id="rtext">Graphic designer tại Hà Nội. Năm phòng trưng bày nối tiếp nhau, mỗi bức tranh mở ra một dự án.</span></span></p>
-    <div class="cta-row">
-      <button class="cta" type="button" data-tour="start">Xem từng bức tranh <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
-      <button class="go" type="button" id="golist">Danh mục tác phẩm</button>
-    </div>
-  </div>
-  <div class="plan" aria-label="Sơ đồ bảo tàng">
-    <div class="plan-t"></div>
-  </div>
-  <div class="tour" role="toolbar" aria-label="Xem tranh">
-    <p class="t-hint" id="th"></p>
-    <button class="t-b t-prev" type="button" data-step="-1" aria-label="Bức tranh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="t-info" aria-live="polite"><p id="tk"></p><p id="tn"></p></div>
-    <button class="t-b t-next" type="button" data-step="1" aria-label="Bức tranh tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="t-b t-zo" type="button" data-zoom="-1" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/></svg></button>
-    <button class="t-b t-zi" type="button" data-zoom="1" aria-label="Phóng to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5v14"/></svg></button>
-    <button class="t-open" type="button" data-tour="open">Xem dự án →</button>
-    <button class="t-b t-x" type="button" data-tour="close" aria-label="Thôi xem tranh, quay lại lối đi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<!-- overlays -->
+<nav class="menu" id="menu" aria-hidden="true">
+  <div class="menu-list" id="menuList"></div>
+  <figure class="menu-fig"><img id="menuImg" alt=""></figure>
+  <div class="menu-foot"><a href="mailto:toiladuyminh1997@gmail.com">toiladuyminh1997@gmail.com</a><a href="https://www.instagram.com/minh.daudinh/" target="_blank" rel="noopener">Instagram ↗</a></div>
+</nav>
+
+<div class="panel" id="archive" aria-hidden="true">
+  <div class="panel-in">
+    <header class="arch-head">
+      <span class="kicker">Toàn bộ bộ bài</span>
+      <h2 class="display arch-title">All <em>Works</em></h2>
+      <p class="arch-sub"><span id="archCount"></span> tác phẩm · 2019 — 2023</p>
+      <div class="chips" id="chips"></div>
+    </header>
+    <div class="arch-grid" id="archGrid"></div>
   </div>
 </div>
-<div class="help" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="help-t">
-  <div class="help-c">
-    <p class="kick">Hướng dẫn tham quan</p>
-    <h2 id="help-t">Chào mừng đến bảo tàng</h2>
-    <ol class="help-l"></ol>
-    <div class="help-a">
-      <button class="solid" type="button" data-help="tour">Xem từng bức tranh →</button>
-      <button type="button" data-help="walk">Tự dạo bước</button>
-    </div>
-  </div>
+
+<div class="panel" id="project" aria-hidden="true">
+  <div class="panel-in" id="projectIn"></div>
 </div>
-<div class="pill" aria-hidden="true"></div>
 
-<section id="page" class="ov" hidden aria-label="Dự án"></section>
-<section id="list" class="ov" hidden aria-label="Danh mục tác phẩm"></section>
-<section id="about" class="ov" hidden aria-label="Về tôi"></section>
-<div class="lb" hidden role="dialog" aria-label="Xem ảnh lớn"></div>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Ảnh trước">←</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Ảnh sau">→</button>
+  <button class="lb-close" id="lbClose" aria-label="Đóng">Đóng ×</button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="eyeClip" clipPathUnits="objectBoundingBox"><path id="eyePath" d="M0,0.5 C0.25,0.5 0.75,0.5 1,0.5 C0.75,0.5 0.25,0.5 0,0.5Z" /></clipPath>
+  </defs>
+</svg>
+
 <script src="js/data.js"></script>
+<script src="js/plaster.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

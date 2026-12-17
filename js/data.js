@@ -1,2 +1,1658 @@
-/* Tu dong tao boi _tools/build_assets.py - sua du lieu o do roi chay lai */
-window.MUSEUM = {"rooms":[{"id":"sanh","no":"","name":"Sảnh chính","short":"Sảnh","style":"Tân cổ điển","text":"Tác phẩm thiết kế 2019 – 2023 của Nguyễn Duy Minh, graphic designer tại Hà Nội. Năm phòng trưng bày nối tiếp nhau, mỗi bức tranh mở ra một dự án."},{"id":"branding","name":"Branding","short":"Branding","style":"Baroque","text":"Bảy bộ nhận diện thương hiệu, mỗi thương hiệu một cặp tranh: logo bên trái, ứng dụng thực tế bên phải.","no":"I"},{"id":"in-an","name":"In ấn","short":"In ấn","style":"Tân cổ điển","text":"Hộp quà Tết, hộp quà Trung thu, thiệp năm mới và bộ sách giáo khoa: những thiết kế đi từ bản vẽ tới xưởng in, được duyệt tận tay trước khi ra lò.","no":"II"},{"id":"social","name":"Social post","short":"Social","style":"Rococo","text":"Banner quảng cáo cho hãng taxi và bộ ba poster lấy cảm hứng từ vũ trụ Warhammer.","no":"III"},{"id":"art","name":"Art","short":"Art","style":"Lãng mạn","text":"Tranh vẽ theo lối cổ điển tả thực mà mình yêu thích, minh hoạ chương mục và phim ngắn “Trọ”. Phòng treo theo lối salon, tranh chồng hai tầng.","no":"IV"},{"id":"3d","name":"3D","short":"3D","style":"Baroque","text":"Nhân vật, đạo cụ và khung cảnh dựng bằng 3D: từ nữ chiến binh Adepta Sororitas, hộp nhạc, lâu đài giữa hồ tới tiệm kem nhỏ. Ảnh treo nguyên khung, không cắt.","no":"V"}],"projects":[{"room":"branding","id":"wineco","title":"Wineco","kind":"Thương hiệu rượu, quà tặng","imgs":[["d2p01_logo",1201,1045],["d2p01_0",1500,1124],["d2p01_1",1001,1500],["d2p01_2",1500,955],["d2p01_3",1500,1001],["d2p01_4",1500,1001]],"hang":["d2p01_logo","d2p01_1"],"desc":"Wineco là thương hiệu với tiền thân là bán rượu vang, về sau hướng đến những sản phẩm quà tặng sang trọng. Cảm hứng từ chiếc vương miện và màu xanh ngọc bích, logo Wineco được ra đời.","year":"","link":""},{"room":"branding","id":"phu-ho","title":"Phú Hộ","kind":"Thương hiệu game","imgs":[["d2p02_logo",932,1201],["d2p02_0",1500,1062],["d2p02_1",1500,1045],["d2p02_2",1059,1386],["d2p02_3",1500,1001],["d2p02_4",1500,1147]],"hang":["d2p02_logo","d2p02_3"],"desc":"Phú Hộ là dự án game cờ tỷ phú lấy cảm hứng từ tranh dân gian Đông Hồ.","year":"","link":""},{"room":"branding","id":"namaika","title":"Namaika","kind":"Thương hiệu sashimi","imgs":[["d2p03_logo",1201,1110],["d2p03_0",1206,1500],["d2p03_1",1202,1500],["d2p03_2",1500,999],["d2p03_3",1500,1001],["d2p03_4",1500,1125]],"hang":["d2p03_logo","d2p03_1"],"desc":"Namaika là thương hiệu tiên phong trong sản phẩm sashimi đến từ Nhật Bản. Tên thương hiệu ghép từ Nama là tươi sống và Ika là con mực.","year":"","link":""},{"room":"branding","id":"de-galo","title":"De Galo","kind":"Thương hiệu rượu, nhà hàng","imgs":[["d2p04_logo",1201,957],["d2p04_0",1500,1135],["d2p04_1",1008,1500],["d2p04_2",1500,1000],["d2p04_3",1500,1124],["d2p04_4",1500,1124]],"hang":["d2p04_logo","d2p04_0"],"desc":"De Galo là thương hiệu chuyên kinh doanh rượu. Galo trong tiếng Bồ Đào Nha nghĩa là gà trống.","year":"","link":""},{"room":"branding","id":"bootee","title":"BooTee DJ","kind":"Thương hiệu nghệ sĩ DJ","imgs":[["d2p05_logo",1015,1201],["d2p05_0",999,1500],["d2p05_1",999,1500],["d2p05_2",1000,1500],["d2p05_3",999,1500],["d2p05_4",1001,1500]],"hang":["d2p05_logo","d2p05_2"],"desc":"BooTee (Boo) hoạt động với tư cách DJ và nhà sản xuất tại Hà Nội. Năm 2023, BooTee bắt tay vào sứ mệnh giới thiệu thứ âm thanh sáng tạo này đến Việt Nam, với niềm tin rằng đã đến lúc cả nước được trải nghiệm toàn bộ spectrum of bass của âm nhạc.","year":"2023","link":""},{"room":"branding","id":"tanoshii","title":"Tanoshii Figure","kind":"Thương hiệu mô hình","imgs":[["d2p06_logo",945,1201],["d2p06_0",1500,1500],["d2p06_1",1498,1500],["d2p06_2",1500,648]],"hang":["d2p06_logo","d2p06_0"],"desc":"Tanoshii theo tiếng Nhật là niềm vui, với mong muốn mọi mô hình đều mang lại niềm vui và sự yêu thích cho khách hàng. Hình ảnh chú khủng long xanh lấy cảm hứng từ món đồ chơi đầu tiên của chủ shop.","year":"2023","link":""},{"room":"branding","id":"an-quyen","title":"An Quyên","kind":"Thương hiệu phân phối sản phẩm","imgs":[["d2p07_logo",694,1201],["d2p07_0",1500,1001],["d2p07_1",1500,999],["d2p07_2",1500,1003],["d2p07_3",1500,1001],["d2p07_4",1500,971],["d2p07_5",1500,988]],"hang":["d2p07_logo","d2p07_4"],"desc":"Cảm hứng logo An Quyên lấy từ những nét bút lông khi viết thư pháp chữ Nôm. Khách hàng mong muốn một hình ảnh đột phá, trẻ trung nhưng vẫn mang những đặc tính của Việt Nam.","year":"","link":""},{"room":"in-an","id":"vnpay","title":"Epoxy VNPAY","kind":"Hộp quà Tết · Quà tặng 2022","imgs":[["d2p12_0",1000,1500],["d2p12_1",999,1500],["d2p12_2",1000,1500],["d2p12_3",1094,1500],["d2p12_4",1476,1500],["d2p12_5",1463,1500]],"hang":["d2p12_1"],"desc":"Quà Tết VNPAY là sản phẩm vô cùng tâm huyết của cá nhân mình. Với một chất liệu rất lạ là Epoxy (nhựa thông), mình đã đi nghiên cứu và tìm xưởng khắp Việt Nam để sản xuất 7.000 hộp.","year":"2022","link":""},{"room":"in-an","id":"msb","title":"MSB Bank","kind":"Hộp quà Trung thu · Sản phẩm đề xuất","imgs":[["d2p13_0",1262,1500],["d2p13_1",1263,1500],["d2p13_2",1500,1499],["d2p13_3",1500,1499],["d2p13_4",1500,1500]],"hang":["d2p13_0"],"desc":"Bộ hộp quà Trung thu đề xuất cho ngân hàng MSB.","year":"2022","link":""},{"room":"in-an","id":"walnut-lelapin","title":"Walnut Lelapin","kind":"Hộp quà Tết · Quà tặng 2022","imgs":[["d2p14_0",1061,1500],["d2p14_1",1085,1500],["d2p14_2",1500,1380],["d2p14_3",1500,1073],["d2p14_4",1500,1234]],"hang":["d2p14_0"],"desc":"Bộ quà Tết với hộp gỗ, túi giấy và thiệp đi kèm đồng bộ.","year":"2022","link":""},{"room":"in-an","id":"epoxy-spring","title":"Epoxy Spring","kind":"Hộp quà Tết · Quà tặng 2022","imgs":[["d2p15_0",1500,1002],["d2p15_1",1062,1500],["d2p15_2",1500,1000],["d2p15_3",1500,1001],["d2p15_4",1500,1001]],"hang":["d2p15_0"],"desc":"Hộp quà Tết với những tấm minh hoạ mùa xuân trên nắp và trong lòng hộp.","year":"2022","link":""},{"room":"in-an","id":"den-keo-quan","title":"Đèn Kéo Quân","kind":"Hộp quà Trung thu · Sản phẩm đề xuất","imgs":[["d2p16_0",1036,1500],["d2p16_1",1487,1500],["d2p16_2",1500,1049],["d2p16_3",1201,1500],["d2p16_4",1488,1500],["d2p17_0",1406,1500],["d2p17_1",1500,1126],["d2p17_2",1500,1126],["d2p17_3",1500,843],["d2p17_4",1500,843]],"hang":["d2p16_0"],"desc":"Bộ quà Trung thu đề xuất lấy hình chiếc đèn kéo quân, đi cùng hộp bánh và bao bì đồng bộ.","year":"2022","link":""},{"room":"in-an","id":"science-math","title":"Science – Math","kind":"Bộ sách giáo khoa tiếng Anh · Việt Úc","imgs":[["d2p19_logo",1201,791],["d2p19_0",1500,1001],["d2p19_1",1500,1125],["d2p19_2",1500,1000]],"hang":["d2p19_1"],"desc":"Thiết kế bộ sách giáo khoa tiếng Anh môn Khoa học – Toán cho Công ty Cổ phần Du học và Giáo dục Việt Úc.","year":"2021 – 2022","link":""},{"room":"in-an","id":"thiep-nam-moi","title":"Thiệp năm mới 2022","kind":"Thiệp in · New Year Cards","imgs":[["d2p10_0",1109,1500],["d2p10_1",1234,1500],["d2p10_2",1500,1489],["d2p10_3",1500,1492],["d2p10_4",1500,1490],["d2p10_5",1500,1490],["d2p10_6",1500,1490],["d2p10_7",1500,1492]],"hang":["d2p10_0","d2p10_3","d2p10_5"],"desc":"Bộ thiệp chúc mừng năm mới 2022, từ thiệp in tới các phiên bản minh hoạ đi kèm.","year":"2022","link":""},{"room":"social","id":"taxi-group","title":"Taxi Group","kind":"Banner quảng cáo · Thương hiệu taxi","imgs":[["d2p08_0",1500,1004],["d2p08_1",1500,1006],["d2p08_2",1500,999],["d2p08_3",1500,1005],["d2p08_4",1500,1004]],"hang":["d2p08_0","d2p08_1"],"desc":"Loạt banner cho chương trình sở hữu xe Vios và ưu đãi mua xe của hãng taxi.","year":"","link":""},{"room":"social","id":"war-hammer","title":"War Hammer","kind":"Poster","imgs":[["d2p09_0",1061,1500],["d2p09_1",1061,1500],["d2p09_2",1061,1500]],"hang":["d2p09_0","d2p09_1","d2p09_2"],"desc":"Bộ ba poster “The God-Emperor needs you!” lấy cảm hứng từ vũ trụ Warhammer.","year":"","link":""},{"room":"art","id":"free-style","title":"Free Style","kind":"Art & Illustration","imgs":[["d2p20_0",1272,1500],["d2p20_1",1500,1500],["d2p20_2",1500,1500],["d2p20_3",1500,1500],["d2p20_4",1500,1500],["d2p21_0",1500,1500],["d2p21_1",1460,1500],["d2p21_2",1500,1500],["d2p21_3",1500,1500],["d2p21_4",1500,1500]],"hang":["d2p20_0","d2p20_1","d2p20_2","d2p20_3","d2p20_4","d2p21_0","d2p21_1","d2p21_2","d2p21_3","d2p21_4"],"desc":"Những bức tranh vẽ tự do theo phong cách mình yêu thích nhất: cổ điển, tả thực.","year":"","link":""},{"room":"art","id":"minh-hoa","title":"Minh hoạ chương mục","kind":"Minh hoạ cho hồ sơ portfolio","imgs":[["d3p00_cover",1500,1466],["d3p01_0",1185,1500],["d3p04_0",1500,1139],["d2p00_0",1500,1062],["d2p11_0",1062,1500],["d2p18_0",1343,1500],["d2p22_0",918,1500]],"hang":["d3p00_cover","d3p01_0","d2p11_0"],"desc":"Bảy tranh minh hoạ mở đầu các chương trong hồ sơ portfolio 2019 – 2023.","year":"","link":""},{"room":"art","id":"tro","title":"Trọ","kind":"Phim ngắn · Phim kinh dị","imgs":[["d2p23_0",1500,845],["d2p23_1",1500,886],["d2p23_2",1500,844]],"hang":["d2p23_0"],"desc":"Phim ngắn “Trọ” là một trong những dự án phim đầu tiên mình làm, khi thử sức với vai trò đạo diễn và nhà sản xuất.","year":"","link":""},{"room":"3d","id":"adepta-sororitas","title":"Adepta Sororitas","kind":"Hình 3D · Render bằng Unreal","imgs":[["d3p05_0",1500,1060],["d3p05_1",1500,1060],["d3p05_2",1500,1060],["d3p05_3",1500,1060],["d3p06_0",1500,1060],["d3p06_1",1500,1060],["d3p06_2",1500,1060]],"hang":["d3p05_0"],"desc":"Nữ chiến binh Adepta Sororitas: dựng hình, chất liệu và một cảnh render trong Unreal.","year":"","link":""},{"room":"3d","id":"samurai","title":"Samurai","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p07_0",1500,1500],["d3p07_1",1500,1500],["d3p07_2",1500,1500],["d3p07_3",1500,1500],["d3p07_4",1500,1500]],"hang":["d3p07_0"],"desc":"Bộ giáp samurai, dựng hình và chất liệu 3D.","year":"","link":""},{"room":"3d","id":"landsknecht","title":"Landsknecht","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p08_0",1500,1500],["d3p08_1",1500,1500],["d3p08_2",1500,1500],["d3p08_3",1500,1500],["d3p08_4",1500,1500]],"hang":["d3p08_3"],"desc":"Lính đánh thuê Landsknecht: giáp chạm, áo sọc và thanh kiếm hai tay.","year":"","link":""},{"room":"3d","id":"higabana","title":"Higabana","kind":"Hình 3D · Hỗ trợ cùng Đông Đông","imgs":[["d3p09_0",1500,1500],["d3p09_1",1500,1500],["d3p09_2",1500,1500],["d3p09_3",1500,1500],["d3p09_4",1500,1500],["d3p10_0",1500,1500],["d3p10_1",1500,1500],["d3p10_2",1500,1500],["d3p10_3",1500,1500],["d3p10_4",1500,1500],["d3p11_0",1500,1500],["d3p11_1",1500,1500],["d3p11_2",1500,1500],["d3p11_3",1500,1500],["d3p11_4",1500,1500]],"hang":["d3p09_1"],"desc":"Dự án nhân vật mình tham gia hỗ trợ cùng Đông Đông: dựng hình và chất liệu.","year":"","link":""},{"room":"3d","id":"mesa","title":"Mesa","kind":"Hình 3D · Hỗ trợ cùng Lê Phương Nhi","imgs":[["d3p12_0",596,843],["d3p12_1",596,843],["d3p12_2",596,843],["d3p12_3",596,843],["d3p12_4",596,843],["d3p12_5",596,843],["d3p12_6",596,843]],"hang":["d3p12_1"],"desc":"Dự án nhân vật mình tham gia hỗ trợ cùng Lê Phương Nhi.","year":"","link":""},{"room":"3d","id":"grand-inquisitor","title":"Grand Inquisitor","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p29_0",1500,1500],["d3p29_1",1500,1500],["d3p29_2",1500,1500],["d3p29_3",1500,1500],["d3p29_4",1500,1500]],"hang":["d3p29_2"],"desc":"Nhân vật Grand Inquisitor: áo choàng, giáp chạm và quyền trượng.","year":"","link":""},{"room":"3d","id":"caraphact","title":"Caraphact","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p27_0",1500,1500],["d3p27_1",1500,1500],["d3p27_2",1500,1500],["d3p27_3",1500,1500],["d3p27_4",1500,1500]],"hang":["d3p27_1"],"desc":"Kỵ sĩ giáp nặng trên lưng ngựa.","year":"","link":""},{"room":"3d","id":"chihiro","title":"Chihiro","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p16_0",1500,1500],["d3p16_1",1500,1500],["d3p16_2",1500,1500],["d3p16_3",1500,1500],["d3p16_4",1500,1500]],"hang":["d3p16_0"],"desc":"Nhân vật Chihiro, dựng hình và chất liệu 3D.","year":"","link":""},{"room":"3d","id":"kevin","title":"Kevin","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p17_0",1500,1500],["d3p17_1",1500,1500],["d3p17_2",1500,1500],["d3p17_3",1500,1500],["d3p17_4",1500,1500]],"hang":["d3p17_0"],"desc":"Nhân vật hoạt hình Kevin.","year":"","link":""},{"room":"3d","id":"corgi","title":"Corgi","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p18_0",1500,1500],["d3p18_1",1500,1500],["d3p18_2",1500,1500],["d3p18_3",1500,1500],["d3p18_4",1500,1500]],"hang":["d3p18_1"],"desc":"Chú chó Corgi phong cách hoạt hình.","year":"","link":""},{"room":"3d","id":"skull","title":"Skull","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p28_0",1500,1500],["d3p28_1",1500,1500],["d3p28_2",1500,1500],["d3p28_3",1500,1500],["d3p28_4",1500,1500]],"hang":["d3p28_0"],"desc":"Nghiên cứu hộp sọ người: dựng hình và chất liệu.","year":"","link":""},{"room":"3d","id":"hard-surface","title":"Hard Surface","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p19_0",1034,864],["d3p19_1",1034,864],["d3p19_2",1034,864],["d3p19_3",1034,864],["d3p19_4",1034,864],["d3p20_0",1034,864],["d3p20_1",1034,864],["d3p20_2",1090,839],["d3p20_3",1034,864],["d3p20_4",1034,864]],"hang":["d3p19_3"],"desc":"Thuyền gỗ, cổng torii, xe cút kít, điện thoại cổ, súng lục, máy chém và nhiều đạo cụ khác.","year":"","link":""},{"room":"3d","id":"shamisen","title":"Shamisen","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p22_0",1500,1500],["d3p22_1",1500,1500],["d3p22_2",1500,1500],["d3p22_3",1500,1500],["d3p22_4",1500,1500]],"hang":["d3p22_0"],"desc":"Cây đàn shamisen Nhật Bản.","year":"","link":""},{"room":"3d","id":"music-box-carousel","title":"Music Box · Carousel","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p14_0",1500,1500],["d3p14_1",1500,1500],["d3p14_2",1500,1500],["d3p14_3",1500,1500],["d3p14_4",1500,1500]],"hang":["d3p14_0"],"desc":"Hộp nhạc vòng quay ngựa gỗ, dựng hình và vẽ chất liệu 3D.","year":"","link":""},{"room":"3d","id":"music-box-ballerina","title":"Music Box · Ballerina","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p15_0",1441,927],["d3p15_1",1441,927],["d3p15_2",1441,927],["d3p15_3",1441,927],["d3p15_4",1441,927]],"hang":["d3p15_0"],"desc":"Hộp nhạc vũ công ba-lê trên bệ gỗ chạm hoa văn.","year":"","link":""},{"room":"3d","id":"sewing","title":"Sewing","kind":"Hình 3D · Modeling & Texture","imgs":[["d3p25_0",1500,1500],["d3p25_1",1500,1500],["d3p25_2",1500,1500],["d3p25_3",1500,1500],["d3p25_4",1500,1500],["d3p26_0",1500,1500],["d3p26_1",1500,1500],["d3p26_2",1500,1500],["d3p26_3",1500,1500],["d3p26_4",1500,1500]],"hang":["d3p26_0"],"desc":"Chiếc máy may cổ với hai bộ vải: hoa văn vàng nâu và vải hoa đỏ.","year":"","link":""},{"room":"3d","id":"christmas-store-toy","title":"Christmas Store Toy","kind":"Hoạt hình 3D · Modeling & Texture","imgs":[["d3p13_0",1500,844],["d3p13_1",1500,890]],"hang":["d3p13_0"],"desc":"Góc cửa hàng đồ chơi Giáng sinh với hộp nhạc vòng quay, dựng cảnh và diễn hoạt.","year":"","link":""},{"room":"3d","id":"castle-in-lake","title":"Castle in Lake","kind":"Hình 3D · Modeling","imgs":[["d3p21_0",1500,844],["d3p21_1",1500,844],["d3p21_2",1500,844]],"hang":["d3p21_1"],"desc":"Toà tháp cổ giữa hồ sen, dựng hình 3D.","year":"","link":""},{"room":"3d","id":"lost-and-found","title":"Lost and Found","kind":"Hoạt hình 3D · Modeling & Texture","imgs":[["d3p23_0",960,540],["d3p23_1",960,540],["d3p23_2",960,540],["d3p24_0",960,540],["d3p24_1",960,540],["d3p24_2",960,540]],"hang":["d3p23_1"],"desc":"Cảnh nội thất và góc phố cho dự án hoạt hình 3D.","year":"","link":""},{"room":"3d","id":"ice-cream","title":"Once More Ice Cream","kind":"Hoạt hình 3D · Modeling & Texture","imgs":[["d3p30_0",1280,720],["d3p30_1",1280,720],["d3p30_2",1280,720]],"hang":["d3p30_1"],"desc":"Tiệm kem và hai nhân vật nhỏ trong dự án hoạt hình 3D.","year":"","link":""}],"about":{"name":"Nguyễn Duy Minh","role":"Graphic Designer","city":"Hà Nội","years":"2019 – 2023","portrait":["d3p02_0",1182,1371],"bio":"Xin chào, tôi là Nguyễn Duy Minh, sinh năm 1997, cung Nhân Mã. Hiện tại mình đang làm graphic design product và đang thử sức với vai trò họa sĩ không chuyên trong mảng phim hoạt hình. Phong cách mình yêu thích là các tác phẩm cổ điển tả thực. Ngoài ra, mình còn là một Tarot Reader.","phone":"038 660 4097","email":"toiladuyminh1997@gmail.com","instagram":"minh.daudinh","edu":[{"y":"2020 – 2023","t":"Arena Multimedia","d":"2D Graphic Design · Movie · 3D Modeling"}],"work":[{"y":"2022 – 2023","t":"Công ty Cổ phần Wineco Việt Nam","d":"Thiết kế quà tặng ngân hàng · Thiết kế bao bì sản phẩm · Thiết kế ấn phẩm marketing · Duyệt sản phẩm in ấn tại xưởng"},{"y":"2023","t":"Tanoshii Figure shop","d":"Thiết kế ấn phẩm marketing · Video viral review sản phẩm"},{"y":"2021 – 2022","t":"Công ty Cổ phần Du học và Giáo dục Việt Úc","d":"Thiết kế bộ SGK tiếng Anh · Thiết kế ấn phẩm marketing · Duyệt sản phẩm in ấn tại xưởng"},{"y":"2020 – 2021","t":"Công ty Cổ phần Nội Y Chipi","d":"Thiết kế ấn phẩm marketing"},{"y":"2019 – 2020","t":"Sinso St","d":"Thiết kế ấn phẩm marketing"}],"tools":["3Ds Max","Photoshop","Maya","Substance","Marmoset","ZBrush","Unreal"],"awards":[["d3p03_0",1124,1500],["d3p03_1",1500,1001],["d3p03_2",998,1500]],"life":[["d3p03_3",1500,997],["d3p03_4",918,1101],["d3p03_5",1500,999],["d3p03_6",1500,1122],["d3p03_7",918,1221]]},"nRooms":"Năm"};
+window.DATA = {
+ "cats": [
+  {
+   "id": "3d",
+   "name": "3D",
+   "full": "3D Modeling & Texture",
+   "art": [
+    "A",
+    5
+   ]
+  },
+  {
+   "id": "branding",
+   "name": "Branding",
+   "full": "Branding & Ấn phẩm",
+   "art": [
+    "B",
+    1
+   ]
+  },
+  {
+   "id": "gift",
+   "name": "Gift box",
+   "full": "Quà tặng doanh nghiệp",
+   "art": [
+    "B",
+    12
+   ]
+  },
+  {
+   "id": "art",
+   "name": "Art & Illustration",
+   "full": "Minh hoạ & hội hoạ",
+   "art": [
+    "B",
+    19
+   ]
+  },
+  {
+   "id": "film",
+   "name": "Short movie",
+   "full": "Phim ngắn",
+   "art": [
+    "B",
+    23
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "slug": "adepta-sororitas",
+   "title": "Adepta Sororitas",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D · Render by Unreal",
+   "featured": true,
+   "pos": "50% 30%",
+   "desc": "Nữ chiến binh Adepta Sororitas trong giáp trụ nặng: dựng hình, texture toàn bộ bộ giáp và vũ khí, sau đó dựng cảnh và render trong Unreal Engine.",
+   "images": [
+    {
+     "src": "img/w/adepta-sororitas/01.webp",
+     "w": 1754,
+     "h": 1240
+    },
+    {
+     "src": "img/w/adepta-sororitas/02.webp",
+     "w": 1754,
+     "h": 1240
+    },
+    {
+     "src": "img/w/adepta-sororitas/03.webp",
+     "w": 1754,
+     "h": 1240
+    },
+    {
+     "src": "img/w/adepta-sororitas/04.webp",
+     "w": 1754,
+     "h": 1240
+    },
+    {
+     "src": "img/w/adepta-sororitas/05.webp",
+     "w": 1754,
+     "h": 1240
+    },
+    {
+     "src": "img/w/adepta-sororitas/06.webp",
+     "w": 1754,
+     "h": 1240
+    },
+    {
+     "src": "img/w/adepta-sororitas/07.webp",
+     "w": 1754,
+     "h": 1240
+    }
+   ],
+   "cover": "img/w/adepta-sororitas/01.webp",
+   "thumb": "img/w/adepta-sororitas/thumb.webp"
+  },
+  {
+   "slug": "samurai",
+   "title": "Samurai",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "featured": true,
+   "pos": "50% 35%",
+   "desc": "Bộ giáp samurai với các lớp lá giáp, dây buộc và mũ kabuto: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/samurai/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/samurai/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/samurai/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/samurai/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/samurai/05.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/samurai/01.webp",
+   "thumb": "img/w/samurai/thumb.webp"
+  },
+  {
+   "slug": "landsknecht",
+   "title": "Landsknecht",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "featured": true,
+   "pos": "50% 30%",
+   "desc": "Lính đánh thuê Landsknecht thế kỷ 16 với giáp ngực chạm trổ và trường kiếm: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/landsknecht/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/landsknecht/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/landsknecht/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/landsknecht/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/landsknecht/05.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/landsknecht/02.webp",
+   "thumb": "img/w/landsknecht/thumb.webp"
+  },
+  {
+   "slug": "higanbana",
+   "title": "Higanbana",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Support",
+   "note": "Cùng Đông Đông",
+   "featured": true,
+   "pos": "50% 30%",
+   "desc": "Bộ nhân vật mang dáng dấp yêu quái Nhật Bản: geisha chân nhện, nữ quỷ đội nón và thiếu nữ kimono. Minh tham gia hỗ trợ dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/higanbana/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/05.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/06.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/07.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/08.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/09.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/10.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/11.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/12.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/13.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/14.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/higanbana/15.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/higanbana/03.webp",
+   "thumb": "img/w/higanbana/thumb.webp"
+  },
+  {
+   "slug": "mesa",
+   "title": "Mesa",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Support",
+   "note": "Cùng Lê Phương Nhi",
+   "featured": true,
+   "pos": "50% 30%",
+   "desc": "Nhân vật nữ xạ thủ với bộ giáp vàng chạm khắc. Minh tham gia hỗ trợ dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/mesa/01.webp",
+     "w": 596,
+     "h": 843
+    },
+    {
+     "src": "img/w/mesa/02.webp",
+     "w": 596,
+     "h": 843
+    },
+    {
+     "src": "img/w/mesa/03.webp",
+     "w": 596,
+     "h": 843
+    },
+    {
+     "src": "img/w/mesa/04.webp",
+     "w": 596,
+     "h": 843
+    },
+    {
+     "src": "img/w/mesa/05.webp",
+     "w": 596,
+     "h": 843
+    },
+    {
+     "src": "img/w/mesa/06.webp",
+     "w": 596,
+     "h": 843
+    },
+    {
+     "src": "img/w/mesa/07.webp",
+     "w": 596,
+     "h": 843
+    }
+   ],
+   "cover": "img/w/mesa/07.webp",
+   "thumb": "img/w/mesa/thumb.webp"
+  },
+  {
+   "slug": "christmas-store-toy",
+   "title": "Christmas Store Toy",
+   "cat": "3d",
+   "role": "Animation, 3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "pos": "50% 50%",
+   "desc": "Góc cửa hàng đồ chơi Giáng sinh với hộp nhạc vòng quay ngựa gỗ: dựng hình, texture và làm chuyển động.",
+   "images": [
+    {
+     "src": "img/w/christmas-store-toy/01.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "src": "img/w/christmas-store-toy/02.webp",
+     "w": 1800,
+     "h": 1068
+    }
+   ],
+   "cover": "img/w/christmas-store-toy/02.webp",
+   "thumb": "img/w/christmas-store-toy/thumb.webp"
+  },
+  {
+   "slug": "music-box",
+   "title": "Music box",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "featured": true,
+   "pos": "50% 50%",
+   "desc": "Hai chiếc hộp nhạc: vòng quay ngựa gỗ và vũ công ballet trên bệ gỗ chạm hoa văn.",
+   "images": [
+    {
+     "src": "img/w/music-box/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/music-box/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/music-box/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/music-box/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/music-box/05.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/music-box/06.webp",
+     "w": 1441,
+     "h": 927
+    },
+    {
+     "src": "img/w/music-box/07.webp",
+     "w": 1441,
+     "h": 927
+    },
+    {
+     "src": "img/w/music-box/08.webp",
+     "w": 1441,
+     "h": 927
+    },
+    {
+     "src": "img/w/music-box/09.webp",
+     "w": 1441,
+     "h": 927
+    },
+    {
+     "src": "img/w/music-box/10.webp",
+     "w": 1441,
+     "h": 927
+    }
+   ],
+   "cover": "img/w/music-box/01.webp",
+   "thumb": "img/w/music-box/thumb.webp"
+  },
+  {
+   "slug": "chihiro",
+   "title": "Chihiro",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "pos": "50% 30%",
+   "desc": "Nhân vật Chihiro phong cách hoạt hình: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/chihiro/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/chihiro/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/chihiro/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/chihiro/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/chihiro/05.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/chihiro/03.webp",
+   "thumb": "img/w/chihiro/thumb.webp"
+  },
+  {
+   "slug": "kevin",
+   "title": "Kevin",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "pos": "50% 30%",
+   "desc": "Nhân vật hoạt hình Kevin: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/kevin/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/kevin/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/kevin/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/kevin/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/kevin/05.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/kevin/03.webp",
+   "thumb": "img/w/kevin/thumb.webp"
+  },
+  {
+   "slug": "corgi",
+   "title": "Corgi",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "pos": "50% 40%",
+   "desc": "Chú chó Corgi phong cách hoạt hình: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/corgi/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/corgi/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/corgi/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/corgi/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/corgi/05.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/corgi/01.webp",
+   "thumb": "img/w/corgi/thumb.webp"
+  },
+  {
+   "slug": "hard-surface",
+   "title": "Hard Surface",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "pos": "50% 50%",
+   "desc": "Loạt đạo cụ hard surface: thuyền gỗ, cổng torii, xe cút kít, điện thoại cổ, súng lục, máy chém, súng trường, quả bom, khẩu đại bác và tủ gỗ nhiều ngăn.",
+   "images": [
+    {
+     "src": "img/w/hard-surface/01.webp",
+     "w": 1034,
+     "h": 864
+    },
+    {
+     "src": "img/w/hard-surface/02.webp",
+     "w": 1034,
+     "h": 864
+    },
+    {
+     "src": "img/w/hard-surface/03.webp",
+     "w": 1034,
+     "h": 864
+    },
+    {
+     "src": "img/w/hard-surface/04.webp",
+     "w": 1034,
+     "h": 864
+    },
+    {
+     "src": "img/w/hard-surface/05.webp",
+     "w": 1034,
+     "h": 864
+    },
+    {
+     "src": "img/w/hard-surface/06.webp",
+     "w": 1034,
+     "h": 864
+    },
+    {
+     "src": "img/w/hard-surface/07.webp",
+     "w": 1034,
+     "h": 864
+    },
+    {
+     "src": "img/w/hard-surface/08.webp",
+     "w": 1090,
+     "h": 839
+    },
+    {
+     "src": "img/w/hard-surface/09.webp",
+     "w": 1034,
+     "h": 864
+    },
+    {
+     "src": "img/w/hard-surface/10.webp",
+     "w": 1034,
+     "h": 864
+    }
+   ],
+   "cover": "img/w/hard-surface/01.webp",
+   "thumb": "img/w/hard-surface/thumb.webp"
+  },
+  {
+   "slug": "castle-in-lake",
+   "title": "Castle in lake",
+   "cat": "3d",
+   "role": "3D Modeling",
+   "tag": "Hình 3D",
+   "pos": "50% 50%",
+   "desc": "Toà lâu đài nhỏ giữa đầm sen khổng lồ: dựng hình và dựng cảnh.",
+   "images": [
+    {
+     "src": "img/w/castle-in-lake/01.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "src": "img/w/castle-in-lake/02.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "src": "img/w/castle-in-lake/03.webp",
+     "w": 1800,
+     "h": 1013
+    }
+   ],
+   "cover": "img/w/castle-in-lake/01.webp",
+   "thumb": "img/w/castle-in-lake/thumb.webp"
+  },
+  {
+   "slug": "shamisen",
+   "title": "Shamisen",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "pos": "50% 50%",
+   "desc": "Đàn shamisen truyền thống Nhật Bản: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/shamisen/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/shamisen/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/shamisen/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/shamisen/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/shamisen/05.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/shamisen/01.webp",
+   "thumb": "img/w/shamisen/thumb.webp"
+  },
+  {
+   "slug": "lost-and-found",
+   "title": "Lost and found",
+   "cat": "3d",
+   "role": "Animation, 3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "featured": true,
+   "pos": "50% 50%",
+   "desc": "Phim hoạt hình ngắn: cậu bé, căn phòng cũ và một góc phố Việt Nam. Dựng hình, texture, dựng cảnh và làm chuyển động.",
+   "images": [
+    {
+     "src": "img/w/lost-and-found/01.webp",
+     "w": 960,
+     "h": 540
+    },
+    {
+     "src": "img/w/lost-and-found/02.webp",
+     "w": 960,
+     "h": 540
+    },
+    {
+     "src": "img/w/lost-and-found/03.webp",
+     "w": 960,
+     "h": 540
+    },
+    {
+     "src": "img/w/lost-and-found/04.webp",
+     "w": 960,
+     "h": 540
+    },
+    {
+     "src": "img/w/lost-and-found/05.webp",
+     "w": 960,
+     "h": 540
+    },
+    {
+     "src": "img/w/lost-and-found/06.webp",
+     "w": 960,
+     "h": 540
+    }
+   ],
+   "cover": "img/w/lost-and-found/01.webp",
+   "thumb": "img/w/lost-and-found/thumb.webp"
+  },
+  {
+   "slug": "sewing",
+   "title": "Sewing",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "pos": "50% 50%",
+   "desc": "Chiếc máy khâu cổ phủ khăn vải hoa: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/sewing/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/sewing/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/sewing/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/sewing/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/sewing/05.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/sewing/06.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/sewing/07.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/sewing/08.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/sewing/09.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/sewing/10.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/sewing/02.webp",
+   "thumb": "img/w/sewing/thumb.webp"
+  },
+  {
+   "slug": "cataphract",
+   "title": "Cataphract",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "featured": true,
+   "pos": "50% 30%",
+   "desc": "Kỵ binh giáp nặng Cataphract trên lưng ngựa: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/cataphract/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/cataphract/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/cataphract/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/cataphract/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/cataphract/05.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/cataphract/01.webp",
+   "thumb": "img/w/cataphract/thumb.webp"
+  },
+  {
+   "slug": "skull",
+   "title": "Skull",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "pos": "50% 45%",
+   "desc": "Hộp sọ người, nghiên cứu giải phẫu: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/skull/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/skull/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/skull/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/skull/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/skull/05.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/skull/01.webp",
+   "thumb": "img/w/skull/thumb.webp"
+  },
+  {
+   "slug": "grand-inquisitor",
+   "title": "Grand Inquisitor",
+   "cat": "3d",
+   "role": "3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "featured": true,
+   "pos": "50% 30%",
+   "desc": "Đại pháp quan trong áo choàng nghi lễ, giáp vai chạm trổ và quyền trượng: dựng hình và texture.",
+   "images": [
+    {
+     "src": "img/w/grand-inquisitor/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/grand-inquisitor/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/grand-inquisitor/03.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/grand-inquisitor/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/grand-inquisitor/05.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/grand-inquisitor/04.webp",
+   "thumb": "img/w/grand-inquisitor/thumb.webp"
+  },
+  {
+   "slug": "once-more-ice-cream",
+   "title": "Once more ice cream",
+   "cat": "3d",
+   "role": "Animation, 3D Modeling and Texture",
+   "tag": "Hình 3D",
+   "pos": "50% 50%",
+   "desc": "Phim hoạt hình ngắn về những đứa trẻ trước một tiệm kem: dựng hình, texture và làm chuyển động.",
+   "images": [
+    {
+     "src": "img/w/once-more-ice-cream/01.webp",
+     "w": 1280,
+     "h": 720
+    },
+    {
+     "src": "img/w/once-more-ice-cream/02.webp",
+     "w": 1280,
+     "h": 720
+    },
+    {
+     "src": "img/w/once-more-ice-cream/03.webp",
+     "w": 1280,
+     "h": 720
+    }
+   ],
+   "cover": "img/w/once-more-ice-cream/03.webp",
+   "thumb": "img/w/once-more-ice-cream/thumb.webp"
+  },
+  {
+   "slug": "wineco",
+   "title": "Wineco",
+   "cat": "branding",
+   "role": "Branding",
+   "tag": "Thương hiệu rượu, quà tặng",
+   "logo": "img/w/wineco/logo.webp",
+   "featured": true,
+   "pos": "50% 50%",
+   "desc": "Wineco là thương hiệu với tiền thân là bán rượu vang, nhưng về sau hướng đến những sản phẩm quà tặng sang trọng. Cảm hứng từ chiếc vương miện và màu xanh ngọc bích, logo Wineco được ra đời.",
+   "images": [
+    {
+     "src": "img/w/wineco/01.webp",
+     "w": 1800,
+     "h": 1350
+    },
+    {
+     "src": "img/w/wineco/02.webp",
+     "w": 1200,
+     "h": 1800
+    },
+    {
+     "src": "img/w/wineco/03.webp",
+     "w": 1800,
+     "h": 1148
+    },
+    {
+     "src": "img/w/wineco/04.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "src": "img/w/wineco/05.webp",
+     "w": 1800,
+     "h": 1200
+    }
+   ],
+   "cover": "img/w/wineco/04.webp",
+   "thumb": "img/w/wineco/thumb.webp"
+  },
+  {
+   "slug": "phu-ho",
+   "title": "Phú Hộ",
+   "cat": "branding",
+   "role": "Branding",
+   "tag": "Thương hiệu game",
+   "logo": "img/w/phu-ho/logo.webp",
+   "featured": true,
+   "pos": "50% 50%",
+   "desc": "Phú Hộ là dự án game cờ tỷ phú lấy cảm hứng từ tranh dân gian Đông Hồ.",
+   "images": [
+    {
+     "src": "img/w/phu-ho/01.webp",
+     "w": 1800,
+     "h": 1273
+    },
+    {
+     "src": "img/w/phu-ho/02.webp",
+     "w": 1800,
+     "h": 1273
+    },
+    {
+     "src": "img/w/phu-ho/03.webp",
+     "w": 1800,
+     "h": 1273
+    },
+    {
+     "src": "img/w/phu-ho/04.webp",
+     "w": 1800,
+     "h": 1273
+    },
+    {
+     "src": "img/w/phu-ho/05.webp",
+     "w": 1800,
+     "h": 1273
+    },
+    {
+     "src": "img/w/phu-ho/06.webp",
+     "w": 1800,
+     "h": 1273
+    }
+   ],
+   "cover": "img/w/phu-ho/05.webp",
+   "thumb": "img/w/phu-ho/thumb.webp"
+  },
+  {
+   "slug": "namaika",
+   "title": "Namaika",
+   "cat": "branding",
+   "role": "Branding",
+   "tag": "Thương hiệu sashimi",
+   "logo": "img/w/namaika/logo.webp",
+   "pos": "50% 50%",
+   "desc": "Namaika là thương hiệu tiên phong trong sản phẩm sashimi đến từ Nhật Bản. Tên thương hiệu ghép từ Nama là tươi sống và Ika là con mực.",
+   "images": [
+    {
+     "src": "img/w/namaika/01.webp",
+     "w": 1800,
+     "h": 1350
+    },
+    {
+     "src": "img/w/namaika/02.webp",
+     "w": 1443,
+     "h": 1800
+    },
+    {
+     "src": "img/w/namaika/03.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "src": "img/w/namaika/04.webp",
+     "w": 1800,
+     "h": 1201
+    },
+    {
+     "src": "img/w/namaika/05.webp",
+     "w": 1800,
+     "h": 1350
+    }
+   ],
+   "cover": "img/w/namaika/01.webp",
+   "thumb": "img/w/namaika/thumb.webp"
+  },
+  {
+   "slug": "de-galo",
+   "title": "De Galo",
+   "cat": "branding",
+   "role": "Branding",
+   "tag": "Thương hiệu rượu, nhà hàng",
+   "logo": "img/w/de-galo/logo.webp",
+   "pos": "50% 50%",
+   "desc": "De Galo là thương hiệu chuyên về kinh doanh rượu. Galo trong tiếng Bồ Đào Nha là gà trống.",
+   "images": [
+    {
+     "src": "img/w/de-galo/01.webp",
+     "w": 1800,
+     "h": 1364
+    },
+    {
+     "src": "img/w/de-galo/02.webp",
+     "w": 1800,
+     "h": 1350
+    },
+    {
+     "src": "img/w/de-galo/03.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "src": "img/w/de-galo/04.webp",
+     "w": 1800,
+     "h": 1350
+    },
+    {
+     "src": "img/w/de-galo/05.webp",
+     "w": 1800,
+     "h": 1350
+    }
+   ],
+   "cover": "img/w/de-galo/02.webp",
+   "thumb": "img/w/de-galo/thumb.webp"
+  },
+  {
+   "slug": "bootee-dj",
+   "title": "Bootee DJ",
+   "cat": "branding",
+   "role": "Branding",
+   "tag": "Thương hiệu nghệ sĩ DJ",
+   "year": "2023",
+   "logo": "img/w/bootee-dj/logo.webp",
+   "pos": "50% 40%",
+   "desc": "BooTee (Boo) hoạt động với tư cách là DJ và nhà sản xuất tại Hà Nội. Năm 2023, BooTee bắt tay vào sứ mệnh giới thiệu âm thanh sáng tạo đến Việt Nam với niềm tin rằng đã đến lúc cả nước được trải nghiệm toàn bộ spectrum of bass của âm nhạc.",
+   "images": [
+    {
+     "src": "img/w/bootee-dj/01.webp",
+     "w": 960,
+     "h": 1440
+    },
+    {
+     "src": "img/w/bootee-dj/02.webp",
+     "w": 960,
+     "h": 1440
+    },
+    {
+     "src": "img/w/bootee-dj/03.webp",
+     "w": 1200,
+     "h": 1800
+    },
+    {
+     "src": "img/w/bootee-dj/04.webp",
+     "w": 1200,
+     "h": 1800
+    },
+    {
+     "src": "img/w/bootee-dj/05.webp",
+     "w": 1200,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/bootee-dj/01.webp",
+   "thumb": "img/w/bootee-dj/thumb.webp"
+  },
+  {
+   "slug": "tanoshii-figure",
+   "title": "Tanoshii Figure",
+   "cat": "branding",
+   "role": "Branding",
+   "tag": "Thương hiệu mô hình",
+   "year": "2023",
+   "logo": "img/w/tanoshii-figure/logo.webp",
+   "pos": "50% 50%",
+   "desc": "Tanoshii theo tiếng Nhật là niềm vui, với mong muốn mọi mô hình mang lại niềm vui và sự yêu thích cho khách hàng. Hình ảnh chú khủng long xanh lấy cảm hứng từ món đồ chơi đầu tiên của chủ shop.",
+   "images": [
+    {
+     "src": "img/w/tanoshii-figure/01.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/tanoshii-figure/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/tanoshii-figure/03.webp",
+     "w": 1200,
+     "h": 518
+    }
+   ],
+   "cover": "img/w/tanoshii-figure/03.webp",
+   "thumb": "img/w/tanoshii-figure/thumb.webp"
+  },
+  {
+   "slug": "an-quyen",
+   "title": "An Quyên",
+   "cat": "branding",
+   "role": "Branding",
+   "tag": "Thương hiệu phân phối sản phẩm",
+   "logo": "img/w/an-quyen/logo.webp",
+   "pos": "50% 50%",
+   "desc": "Cảm hứng logo An Quyên lấy từ những nét bút lông khi viết thư pháp chữ Nôm. Khách hàng mong muốn mang đến sự đột phá, sự trẻ trung nhưng vẫn giữ những đặc tính của Việt Nam.",
+   "images": [
+    {
+     "src": "img/w/an-quyen/01.webp",
+     "w": 1800,
+     "h": 1201
+    },
+    {
+     "src": "img/w/an-quyen/02.webp",
+     "w": 1800,
+     "h": 1201
+    },
+    {
+     "src": "img/w/an-quyen/03.webp",
+     "w": 1800,
+     "h": 1201
+    },
+    {
+     "src": "img/w/an-quyen/04.webp",
+     "w": 1800,
+     "h": 1201
+    },
+    {
+     "src": "img/w/an-quyen/05.webp",
+     "w": 1800,
+     "h": 1201
+    },
+    {
+     "src": "img/w/an-quyen/06.webp",
+     "w": 1800,
+     "h": 1201
+    }
+   ],
+   "cover": "img/w/an-quyen/05.webp",
+   "thumb": "img/w/an-quyen/thumb.webp"
+  },
+  {
+   "slug": "taxi-group",
+   "title": "Taxi Group",
+   "cat": "branding",
+   "role": "Banner",
+   "tag": "Thương hiệu taxi",
+   "pos": "50% 50%",
+   "desc": "Bộ banner quảng cáo cho thương hiệu taxi.",
+   "images": [
+    {
+     "src": "img/w/taxi-group/01.webp",
+     "w": 1800,
+     "h": 1206
+    },
+    {
+     "src": "img/w/taxi-group/02.webp",
+     "w": 1800,
+     "h": 1206
+    },
+    {
+     "src": "img/w/taxi-group/03.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "src": "img/w/taxi-group/04.webp",
+     "w": 1800,
+     "h": 1206
+    },
+    {
+     "src": "img/w/taxi-group/05.webp",
+     "w": 1800,
+     "h": 1206
+    }
+   ],
+   "cover": "img/w/taxi-group/02.webp",
+   "thumb": "img/w/taxi-group/thumb.webp"
+  },
+  {
+   "slug": "war-hammer",
+   "title": "War Hammer",
+   "cat": "branding",
+   "role": "Poster",
+   "tag": "Poster",
+   "pos": "50% 30%",
+   "desc": "Bộ poster lấy cảm hứng từ thế giới Warhammer.",
+   "images": [
+    {
+     "src": "img/w/war-hammer/01.webp",
+     "w": 1273,
+     "h": 1800
+    },
+    {
+     "src": "img/w/war-hammer/02.webp",
+     "w": 1273,
+     "h": 1800
+    },
+    {
+     "src": "img/w/war-hammer/03.webp",
+     "w": 1273,
+     "h": 1800
+    }
+   ],
+   "cover": "img/w/war-hammer/01.webp",
+   "thumb": "img/w/war-hammer/thumb.webp"
+  },
+  {
+   "slug": "new-year-cards",
+   "title": "New Year Cards",
+   "cat": "branding",
+   "role": "New Year Cards",
+   "tag": "Thiệp năm mới",
+   "year": "2022",
+   "pos": "50% 50%",
+   "desc": "Bộ thiệp chúc mừng năm mới 2022.",
+   "images": [
+    {
+     "src": "img/w/new-year-cards/01.webp",
+     "w": 1332,
+     "h": 1800
+    },
+    {
+     "src": "img/w/new-year-cards/02.webp",
+     "w": 1482,
+     "h": 1800
+    },
+    {
+     "src": "img/w/new-year-cards/03.webp",
+     "w": 1529,
+     "h": 1521
+    },
+    {
+     "src": "img/w/new-year-cards/04.webp",
+     "w": 1529,
+     "h": 1521
+    },
+    {
+     "src": "img/w/new-year-cards/05.webp",
+     "w": 1529,
+     "h": 1521
+    },
+    {
+     "src": "img/w/new-year-cards/06.webp",
+     "w": 1529,
+     "h": 1521
+    },
+    {
+     "src": "img/w/new-year-cards/07.webp",
+     "w": 1529,
+     "h": 1521
+    },
+    {
+     "src": "img/w/new-year-cards/08.webp",
+     "w": 1529,
+     "h": 1521
+    }
+   ],
+   "cover": "img/w/new-year-cards/01.webp",
+   "thumb": "img/w/new-year-cards/thumb.webp"
+  },
+  {
+   "slug": "epoxy-vnpay",
+   "title": "Epoxy VNPAY",
+   "cat": "gift",
+   "cover": "img/w/epoxy-vnpay/01.webp",
+   "role": "Gift box Lunar new year",
+   "tag": "Quà tặng 2022",
+   "year": "2022",
+   "featured": true,
+   "pos": "50% 50%",
+   "desc": "Quà Tết VNPAY là sản phẩm vô cùng tâm huyết của cá nhân mình. Với một chất liệu rất lạ là Epoxy (nhựa thông), mình đã đi nghiên cứu và tìm xưởng khắp Việt Nam để sản xuất số lượng 7000 hộp.",
+   "images": [
+    {
+     "src": "img/w/epoxy-vnpay/01.webp",
+     "w": 960,
+     "h": 1440
+    },
+    {
+     "src": "img/w/epoxy-vnpay/02.webp",
+     "w": 960,
+     "h": 1440
+    },
+    {
+     "src": "img/w/epoxy-vnpay/03.webp",
+     "w": 960,
+     "h": 1440
+    },
+    {
+     "src": "img/w/epoxy-vnpay/04.webp",
+     "w": 1511,
+     "h": 1800
+    },
+    {
+     "src": "img/w/epoxy-vnpay/05.webp",
+     "w": 1800,
+     "h": 1125
+    },
+    {
+     "src": "img/w/epoxy-vnpay/06.webp",
+     "w": 955,
+     "h": 718
+    }
+   ],
+   "thumb": "img/w/epoxy-vnpay/thumb.webp"
+  },
+  {
+   "slug": "msb-bank",
+   "title": "MSB bank",
+   "cat": "gift",
+   "role": "Gift box Mid Autumn",
+   "tag": "Quà tặng 2022 · Sản phẩm đề xuất",
+   "year": "2022",
+   "pos": "50% 50%",
+   "desc": "Hộp quà Trung thu đề xuất cho ngân hàng MSB.",
+   "images": [
+    {
+     "src": "img/w/msb-bank/01.webp",
+     "w": 1200,
+     "h": 1720
+    },
+    {
+     "src": "img/w/msb-bank/02.webp",
+     "w": 1330,
+     "h": 1800
+    },
+    {
+     "src": "img/w/msb-bank/03.webp",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "img/w/msb-bank/04.webp",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "src": "img/w/msb-bank/05.webp",
+     "w": 1080,
+     "h": 1080
+    }
+   ],
+   "cover": "img/w/msb-bank/02.webp",
+   "thumb": "img/w/msb-bank/thumb.webp"
+  },
+  {
+   "slug": "walnut-lelapin",
+   "title": "Walnut Lelapin",
+   "cat": "gift",
+   "role": "Gift box Lunar new year",
+   "tag": "Quà tặng 2022",
+   "year": "2022",
+   "pos": "50% 50%",
+   "desc": "Hộp quà Tết bằng gỗ óc chó.",
+   "images": [
+    {
+     "src": "img/w/walnut-lelapin/01.webp",
+     "w": 1274,
+     "h": 1800
+    },
+    {
+     "src": "img/w/walnut-lelapin/02.webp",
+     "w": 790,
+     "h": 1093
+    },
+    {
+     "src": "img/w/walnut-lelapin/03.webp",
+     "w": 790,
+     "h": 968
+    },
+    {
+     "src": "img/w/walnut-lelapin/04.webp",
+     "w": 1800,
+     "h": 1286
+    },
+    {
+     "src": "img/w/walnut-lelapin/05.webp",
+     "w": 1800,
+     "h": 1200
+    }
+   ],
+   "cover": "img/w/walnut-lelapin/02.webp",
+   "thumb": "img/w/walnut-lelapin/thumb.webp"
+  },
+  {
+   "slug": "epoxy-spring",
+   "title": "Epoxy Spring",
+   "cat": "gift",
+   "role": "Gift box Lunar new year",
+   "tag": "Quà tặng 2022",
+   "year": "2022",
+   "pos": "50% 50%",
+   "desc": "Hộp quà Tết với mặt epoxy vẽ cảnh mùa xuân.",
+   "images": [
+    {
+     "src": "img/w/epoxy-spring/01.webp",
+     "w": 1273,
+     "h": 1800
+    },
+    {
+     "src": "img/w/epoxy-spring/02.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "src": "img/w/epoxy-spring/03.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "src": "img/w/epoxy-spring/04.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "src": "img/w/epoxy-spring/05.webp",
+     "w": 1800,
+     "h": 1200
+    }
+   ],
+   "cover": "img/w/epoxy-spring/01.webp",
+   "thumb": "img/w/epoxy-spring/thumb.webp"
+  },
+  {
+   "slug": "den-keo-quan",
+   "title": "Đèn Kéo Quân",
+   "cat": "gift",
+   "role": "Gift box Mid Autumn",
+   "tag": "Quà tặng 2022 · Sản phẩm đề xuất",
+   "year": "2022",
+   "featured": true,
+   "pos": "50% 50%",
+   "desc": "Hộp quà Trung thu đề xuất lấy hình ảnh chiếc đèn kéo quân truyền thống.",
+   "images": [
+    {
+     "src": "img/w/den-keo-quan/01.webp",
+     "w": 790,
+     "h": 1144
+    },
+    {
+     "src": "img/w/den-keo-quan/02.webp",
+     "w": 1191,
+     "h": 1203
+    },
+    {
+     "src": "img/w/den-keo-quan/03.webp",
+     "w": 1800,
+     "h": 1259
+    },
+    {
+     "src": "img/w/den-keo-quan/04.webp",
+     "w": 564,
+     "h": 705
+    },
+    {
+     "src": "img/w/den-keo-quan/05.webp",
+     "w": 1195,
+     "h": 1204
+    },
+    {
+     "src": "img/w/den-keo-quan/06.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/den-keo-quan/07.webp",
+     "w": 1800,
+     "h": 1350
+    },
+    {
+     "src": "img/w/den-keo-quan/08.webp",
+     "w": 1800,
+     "h": 1350
+    },
+    {
+     "src": "img/w/den-keo-quan/09.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "src": "img/w/den-keo-quan/10.webp",
+     "w": 1800,
+     "h": 1013
+    }
+   ],
+   "cover": "img/w/den-keo-quan/03.webp",
+   "thumb": "img/w/den-keo-quan/thumb.webp"
+  },
+  {
+   "slug": "science-math",
+   "title": "Science - Math",
+   "cat": "art",
+   "role": "English's Book",
+   "tag": "Bộ sách giáo khoa Việt Úc",
+   "pos": "50% 50%",
+   "desc": "Minh hoạ và dàn trang bộ sách giáo khoa tiếng Anh môn Khoa học và Toán cho Việt Úc.",
+   "images": [
+    {
+     "src": "img/w/science-math/01.webp",
+     "w": 1800,
+     "h": 1201
+    },
+    {
+     "src": "img/w/science-math/02.webp",
+     "w": 1800,
+     "h": 1350
+    },
+    {
+     "src": "img/w/science-math/03.webp",
+     "w": 1800,
+     "h": 1200
+    }
+   ],
+   "cover": "img/w/science-math/01.webp",
+   "thumb": "img/w/science-math/thumb.webp"
+  },
+  {
+   "slug": "free-style",
+   "title": "Free Style",
+   "cat": "art",
+   "role": "Art & Illustration",
+   "tag": "Tranh tự do",
+   "featured": true,
+   "pos": "50% 30%",
+   "desc": "Những bức tranh tự do theo phong cách cổ điển tả thực mà mình yêu thích.",
+   "images": [
+    {
+     "src": "img/w/free-style/01.webp",
+     "w": 1528,
+     "h": 1800
+    },
+    {
+     "src": "img/w/free-style/02.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/free-style/03.webp",
+     "w": 1474,
+     "h": 1474
+    },
+    {
+     "src": "img/w/free-style/04.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "src": "img/w/free-style/05.webp",
+     "w": 1440,
+     "h": 1440
+    },
+    {
+     "src": "img/w/free-style/06.webp",
+     "w": 526,
+     "h": 526
+    },
+    {
+     "src": "img/w/free-style/07.webp",
+     "w": 1750,
+     "h": 1800
+    },
+    {
+     "src": "img/w/free-style/08.webp",
+     "w": 564,
+     "h": 564
+    },
+    {
+     "src": "img/w/free-style/09.webp",
+     "w": 736,
+     "h": 736
+    },
+    {
+     "src": "img/w/free-style/10.webp",
+     "w": 564,
+     "h": 564
+    }
+   ],
+   "cover": "img/w/free-style/05.webp",
+   "thumb": "img/w/free-style/thumb.webp"
+  },
+  {
+   "slug": "tro",
+   "title": "Trọ",
+   "cat": "film",
+   "role": "Short movie",
+   "tag": "Phim kinh dị",
+   "featured": true,
+   "pos": "50% 40%",
+   "desc": "Phim ngắn “Trọ” là một trong những dự án phim đầu tiên mình làm, khi thử sức với vai trò đạo diễn và nhà sản xuất.",
+   "images": [
+    {
+     "src": "img/w/tro/01.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "src": "img/w/tro/02.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "src": "img/w/tro/03.webp",
+     "w": 1800,
+     "h": 1013
+    }
+   ],
+   "cover": "img/w/tro/01.webp",
+   "thumb": "img/w/tro/thumb.webp"
+  }
+ ],
+ "extras": {
+  "awards": [
+   "img/about/awards-1.webp",
+   "img/about/awards-2.webp",
+   "img/about/awards-3.webp"
+  ],
+  "hobbies": [
+   "img/about/hobbies-1.webp",
+   "img/about/hobbies-2.webp",
+   "img/about/hobbies-3.webp",
+   "img/about/hobbies-4.webp",
+   "img/about/hobbies-5.webp"
+  ]
+ }
+};

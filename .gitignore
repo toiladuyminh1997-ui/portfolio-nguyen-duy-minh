@@ -1,1 +1,5 @@
-_t.html
+__pycache__/
+*.pdf
+*.ai
+# crop of the CV page-3 portrait, not used by the site
+img/about/portrait-cv.webp
